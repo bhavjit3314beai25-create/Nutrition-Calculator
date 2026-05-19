@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>NutriCalc — Sign In</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer"/>
+
+  <link rel="stylesheet" href="form.css"/>
+</head>
+<body>
+
+  <div class="bg-layer" aria-hidden="true">
+    <div class="bg-blob blob-1"></div>
+    <div class="bg-blob blob-2"></div>
+    <div class="bg-blob blob-3"></div>
+
+    <div class="float-icon fi-1">🥗</div>
+    <div class="float-icon fi-2">🍎</div>
+    <div class="float-icon fi-3">🥑</div>
+    <div class="float-icon fi-4">💪</div>
+    <div class="float-icon fi-5">💧</div>
+  </div>
+
+  <div class="page-wrapper">
+    
+    <section class="brand-panel">
+      <div class="brand-overlay"></div>
+      <div class="brand-content">
+        <a href="index.html" class="back-home-btn" title="Back to main site">
+          <i class="fa-solid fa-arrow-left"></i> Main Site
+        </a>
+        <div class="brand-logo">🥗 NutriCalc</div>
+        <h2 class="brand-headline">Precision Nutrition Starts Here.</h2>
+        <p class="brand-tagline">Track macros, optimize intake, and reach your goals with clinical accuracy.</p>
+        
+        <div class="metric-tracker-box">
+          <div class="mt-header">
+            <span>Global Tracked Items Today</span>
+            <span class="mt-badge">Live</span>
+          </div>
+          <div class="mt-number" id="liveCounter">142,840</div>
+          <p class="mt-footer">Updates automatically via localized framework channels.</p>
+        </div>
+      </div>
+    </section>
+
+    <main class="form-panel">
+      <div class="form-card">
+        
+        <div class="tab-list" role="tablist" aria-label="Account Access Modality">
+          <button 
+            type="button" 
+            class="tab-btn active" 
+            id="tabSignIn" 
+            role="tab" 
+            aria-selected="true" 
+            aria-controls="panelSignIn"
+            onclick="switchTab('signin')"
+          >
+            Sign In
+          </button>
+          <button 
+            type="button" 
+            class="tab-btn" 
+            id="tabSignUp" 
+            role="tab" 
+            aria-selected="false" 
+            aria-controls="panelSignUp"
+            onclick="switchTab('signup')"
+          >
+            Create Account
+          </button>
+        </div>
+
+        <div class="form-view active" id="panelSignIn" role="tabpanel" aria-labelledby="tabSignIn">
+          <h1 class="form-title">Welcome Back</h1>
+          <p class="form-subtitle">Access your personal metabolic blueprint vault.</p>
+
+          <form id="formSignIn" onsubmit="handleSignInSubmit(event)">
+            <div class="input-container">
+              <label for="siEmail" class="form-label">Email Address</label>
+              <div class="input-field-wrapper">
+                <i class="fa-solid fa-envelope field-icon" aria-hidden="true"></i>
+                <input 
+                  type="email" 
+                  id="siEmail" 
+                  class="form-input" 
+                  placeholder="name@example.com" 
+                  required
+                />
+              </div>
+              <div class="validation-message" id="siEmailErr"></div>
+            </div>
+
+            <div class="input-container">
+              <div class="label-row-flex">
+                <label for="siPassword" class="form-label">Password</label>
+                <a href="#" class="forgot-link" onclick="triggerPasswordReset()">Forgot?</a>
+              </div>
+              <div class="input-field-wrapper">
+                <i class="fa-solid fa-lock field-icon" aria-hidden="true"></i>
+                <input 
+                  type="password" 
+                  id="siPassword" 
+                  class="form-input" 
+                  placeholder="••••••••" 
+                  required
+                />
+                <button 
+                  type="button" 
+                  class="password-toggle-btn" 
+                  onclick="togglePasswordVisibility('siPassword', this)" 
+                  aria-label="Reveal clear password characters"
+                >
+                  <i class="fa-solid fa-eye"></i>
+                </button>
+              </div>
+              <div class="validation-message" id="siPasswordErr"></div>
+            </div>
+
+            <div class="checkbox-row-container">
+              <label class="custom-checkbox-label">
+                <input type="checkbox" id="siRemember"/>
+                <span class="checkbox-box-mock"></span>
+                Keep me signed in for 30 cycles
+              </label>
+            </div>
+
+            <button type="submit" class="submit-btn">
+              <span>Instantiate Authentication</span>
+              <i class="fa-solid fa-right-to-bracket"></i>
+            </button>
+          </form>
+
+          <div class="oauth-divider-bar">
+            <span>Or correlate security profiles</span>
+          </div>
+
+          <div class="oauth-cluster-grid">
+            <button 
+              type="button" 
+              class="social-btn" 
+              onclick="handleOauthPipeline('Google')" 
+              aria-label="Sign in via Google"
+            >
+              <i class="fa-brands fa-google" aria-hidden="true"></i>
+              Google
+            </button>
+            <button 
+              type="button" 
+              class="social-btn" 
+              onclick="handleOauthPipeline('Apple')" 
+              aria-label="Sign in via Apple"
+            >
+              <i class="fa-brands fa-apple" aria-hidden="true"></i>
+              Apple
+            </button>
+          </div>
+        </div>
+
+        <div class="form-view" id="panelSignUp" role="tabpanel" aria-labelledby="tabSignUp" hidden>
+          <h1 class="form-title">Establish Profile</h1>
+          <p class="form-subtitle">Instantiate your institutional biometric tracking timeline.</p>
+
+          <form id="formSignUp" onsubmit="handleSignUpSubmit(event)">
+            <div class="input-container">
+              <label for="suName" class="form-label">Full Name Archetype</label>
+              <div class="input-field-wrapper">
+                <i class="fa-solid fa-user field-icon" aria-hidden="true"></i>
+                <input 
+                  type="text" 
+                  id="suName" 
+                  class="form-input" 
+                  placeholder="Alexander Thorne" 
+                />
+              </div>
+              <div class="validation-message" id="suNameErr"></div>
+            </div>
+
+            <div class="input-container">
+              <label for="suEmail" class="form-label">Email Address Reference</label>
+              <div class="input-field-wrapper">
+                <i class="fa-solid fa-envelope field-icon" aria-hidden="true"></i>
+                <input 
+                  type="email" 
+                  id="suEmail" 
+                  class="form-input" 
+                  placeholder="alex@domain.edu" 
+                  required
+                />
+              </div>
+              <div class="validation-message" id="suEmailErr"></div>
+            </div>
+
+            <div class="input-container">
+              <label for="suPassword" class="form-label">Secure Access Keyphrase</label>
+              <div class="input-field-wrapper">
+                <i class="fa-solid fa-lock field-icon" aria-hidden="true"></i>
+                <input 
+                  type="password" 
+                  id="suPassword" 
+                  class="form-input" 
+                  placeholder="At least 8 chars" 
+                  required
+                  oninput="checkPasswordStrengthLive(this.value)"
+                />
+                <button 
+                  type="button" 
+                  class="password-toggle-btn" 
+                  onclick="togglePasswordVisibility('suPassword', this)" 
+                  aria-label="Reveal clear characters"
+                >
+                  <i class="fa-solid fa-eye"></i>
+                </button>
+              </div>
+              
+              <div class="strength-meter-container">
+                <div class="strength-bar-track">
+                  <div class="strength-fill" id="strengthFill"></div>
+                </div>
+                <span class="strength-label" id="strengthLabel">Enter a password</span>
+              </div>
+              <div class="validation-message" id="suPasswordErr"></div>
+            </div>
+
+            <div class="checkbox-row-container">
+              <label class="custom-checkbox-label">
+                <input type="checkbox" id="suTerms" required/>
+                <span class="checkbox-box-mock"></span>
+                I endorse the operational project blueprint guidelines.
+              </label>
+              <div class="validation-message" id="suTermsErr"></div>
+            </div>
+
+            <button type="submit" class="submit-btn">
+              <span>Register Biometric Account</span>
+              <i class="fa-solid fa-user-plus"></i>
+            </button>
+          </form>
+
+          <div class="oauth-divider-bar">
+            <span>Or correlate security profiles</span>
+          </div>
+
+          <div class="oauth-cluster-grid">
+            <button 
+              type="button" 
+              class="social-btn" 
+              onclick="handleOauthPipeline('Google')" 
+              aria-label="Sign up via Google"
+            >
+              <i class="fa-brands fa-google" aria-hidden="true"></i>
+              Google
+            </button>
+            <button 
+              type="button" 
+              class="social-btn" 
+              onclick="handleOauthPipeline('Apple')" 
+              aria-label="Sign up via Apple"
+            >
+              <i class="fa-brands fa-apple" aria-hidden="true"></i>
+              Apple
+            </button>
+          </div>
+        </div>
+
+      </div><p class="form-footer-note">
+        Protected by reCAPTCHA &nbsp;·&nbsp;
+        <a href="#" onclick="return false">Privacy</a> &nbsp;·&nbsp;
+        <a href="#" onclick="return false">Terms</a>
+      </p>
+
+    </main></div><div class="success-overlay" id="successOverlay" aria-live="polite" aria-atomic="true" role="status" hidden>
+    <div class="success-card">
+      <div class="success-icon-ring">
+        <i class="fa-solid fa-check success-check" aria-hidden="true"></i>
+      </div>
+      <h3 class="success-title" id="successTitle">Signed In!</h3>
+      <p class="success-msg" id="successMsg">Redirecting to your dashboard…</p>
+      <div class="success-progress-bar">
+        <div class="success-progress-fill" id="successProgressFill"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" aria-live="polite" hidden>
+    <i class="fa-solid fa-circle-info" id="toastIcon" aria-hidden="true"></i>
+    <span id="toastMsg">Notification triggered.</span>
+  </div>
+
+  <script src="form.js"></script>
+</body>
+</html>

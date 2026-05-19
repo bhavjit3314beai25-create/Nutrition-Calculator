@@ -1,0 +1,858 @@
+/* ════════════════════════════════════════════════════
+   form.css — NutriCalc Sign In / Sign Up Styles
+   Theme: Premium Deep Dark Navy + Purple Palette Mode
+   Font:  Roboto Condensed (matches NutriCalc main site)
+════════════════════════════════════════════════════ */
+
+
+/* ────────────────────────────────────────
+   1. DESIGN TOKENS
+──────────────────────────────────────── */
+:root {
+  /* Core palette — Premium Dark Navy/Purple inspired by reference image */
+  --lead:         #0a0b14;
+  --gold:         #818cf8;
+  --gold-light:   #a5b4fc;
+  --gold-dark:    #4f46e5;
+  --gold-pale:    #1e1b4b;
+  --eye-ball:     #e0e7ff;
+  --hint-yellow:  #171a30;
+  --pure-white:   #ffffff;
+  --bg:           #0f111a;
+  --border:       rgba(99, 102, 241, 0.2);
+  --muted:        #64748b;
+  --danger:       #f87171;
+  --danger-pale:  rgba(239, 68, 68, 0.15);
+  --success:      #34d399;
+  --success-pale: rgba(16, 185, 129, 0.15);
+
+  /* Shadows & Glows */
+  --shadow-card: 0 20px 50px rgba(0, 0, 0, 0.5);
+  --shadow-input: 0 2px 4px rgba(0, 0, 0, 0.2);
+  --shadow-glow: 0 0 20px rgba(129, 140, 248, 0.3);
+  --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+
+/* ────────────────────────────────────────
+   2. BASIC BASE RESET & FONTS
+──────────────────────────────────────── */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Roboto Condensed', sans-serif;
+  background-color: var(--bg);
+  color: var(--pure-white);
+  min-height: 100vh;
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* Hide native controls elegantly */
+[hidden] {
+  display: none !important;
+}
+
+
+/* ────────────────────────────────────────
+   3. ANIMATED BACKGROUND PARTICLES
+──────────────────────────────────────── */
+.bg-layer {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  z-index: 1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.bg-blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  opacity: 0.15;
+  mix-blend-mode: screen;
+}
+.blob-1 {
+  top: -10%; left: -10%;
+  width: 500px; height: 500px;
+  background-color: #4c1d95;
+  animation: floatSlowly 20s infinite alternate ease-in-out;
+}
+.blob-2 {
+  bottom: -10%; right: -10%;
+  width: 600px; height: 600px;
+  background-color: #1e3a8a;
+  animation: floatSlowly 25s infinite alternate-reverse ease-in-out;
+}
+.blob-3 {
+  top: 40%; left: 50%;
+  width: 400px; height: 400px;
+  background-color: #a855f7;
+  opacity: 0.08;
+}
+
+@keyframes floatSlowly {
+  0% { transform: translate(0, 0) scale(1); }
+  100% { transform: translate(80px, 40px) scale(1.15); }
+}
+
+/* Floating emojis anchor configuration */
+.float-icon {
+  position: absolute;
+  font-size: 2rem;
+  opacity: 0.12;
+  user-select: none;
+}
+.fi-1 { top: 12%; left: 8%; animation: floatEmoji 8s infinite ease-in-out; }
+.fi-2 { top: 75%; left: 15%; animation: floatEmoji 10s infinite ease-in-out 1s; }
+.fi-3 { top: 25%; right: 12%; animation: floatEmoji 9s infinite ease-in-out 0.5s; }
+.fi-4 { top: 60%; right: 8%; animation: floatEmoji 11s infinite ease-in-out 2s; }
+.fi-5 { bottom: 45%; left: 25%; animation: floatEmoji 12s infinite ease-in-out 1.5s; }
+
+@keyframes floatEmoji {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-15px) rotate(8deg); }
+}
+
+
+/* ────────────────────────────────────────
+   4. STRUCTURAL SPLIT PROTOCOLS
+──────────────────────────────────────── */
+.page-wrapper {
+  display: grid;
+  grid-template-columns: 420px 1fr;
+  min-height: 100vh;
+  position: relative;
+  z-index: 5;
+}
+
+
+/* ────────────────────────────────────────
+   5. LEFT SIDE BRAND PANEL (GLASSMORPHISM)
+──────────────────────────────────────── */
+.brand-panel {
+  position: relative;
+  background: linear-gradient(135deg, #0f172a, #2e1065);
+  border-right: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  padding: 3rem 2.5rem;
+  overflow: hidden;
+}
+
+.brand-overlay {
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: radial-gradient(circle at 20% 30%, rgba(129, 140, 248, 0.15), transparent 70%);
+  z-index: 2;
+}
+
+.brand-content {
+  position: relative;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.back-home-btn {
+  align-self: flex-start;
+  color: var(--gold-light);
+  font-size: 0.95rem;
+  font-weight: 500;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0.8rem;
+  border-radius: 0.5rem;
+  background-color: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  transition: var(--transition-smooth);
+}
+.back-home-btn:hover {
+  background-color: rgba(129, 140, 248, 0.2);
+  color: var(--pure-white);
+  transform: translateX(-4px);
+  box-shadow: var(--shadow-glow);
+}
+
+.brand-logo {
+  margin-top: 5rem;
+  font-size: 2.2rem;
+  font-weight: 900;
+  letter-spacing: -0.03em;
+  color: var(--pure-white);
+  text-shadow: 0 4px 10px rgba(0,0,0,0.3);
+}
+
+.brand-headline {
+  margin-top: 2rem;
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--gold-light);
+}
+
+.brand-tagline {
+  margin-top: 1rem;
+  font-size: 1.05rem;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+
+/* ────────────────────────────────────────
+   6. LEFT SIDE APP METRIC WIDGET
+──────────────────────────────────────── */
+.metric-tracker-box {
+  margin-top: auto;
+  background: rgba(17, 19, 34, 0.6);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid var(--border);
+  border-radius: 1.25rem;
+  padding: 1.5rem;
+  box-shadow: var(--shadow-card);
+}
+
+.mt-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--muted);
+}
+
+.mt-badge {
+  background-color: var(--success-pale);
+  color: var(--success);
+  padding: 0.15rem 0.5rem;
+  border-radius: 2rem;
+  font-weight: 700;
+  font-size: 0.75rem;
+  border: 1px solid rgba(52, 211, 153, 0.2);
+}
+
+.mt-number {
+  font-size: 2.5rem;
+  font-weight: 900;
+  color: var(--gold);
+  margin: 0.6rem 0;
+  letter-spacing: -0.02em;
+  text-shadow: var(--shadow-glow);
+}
+
+.mt-footer {
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+
+/* ────────────────────────────────────────
+   7. RIGHT FORM ENTRY INTERFACE PANEL
+──────────────────────────────────────── */
+.form-panel {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 4rem 2rem;
+  position: relative;
+}
+
+.form-card {
+  width: 100%;
+  max-width: 460px;
+  background-color: var(--hint-yellow);
+  border: 1px solid var(--border);
+  border-radius: 2rem;
+  padding: 2.5rem;
+  box-shadow: var(--shadow-card);
+  transition: var(--transition-smooth);
+}
+
+
+/* ────────────────────────────────────────
+   8. INTERACTIVE TAB LIST CONTROLS
+──────────────────────────────────────── */
+.tab-list {
+  display: flex;
+  background-color: var(--lead);
+  padding: 0.4rem;
+  border-radius: 1rem;
+  margin-bottom: 2.2rem;
+  border: 1px solid var(--border);
+}
+
+.tab-btn {
+  flex: 1;
+  background: none;
+  border: none;
+  padding: 0.8rem;
+  font-family: 'Roboto Condensed', sans-serif;
+  font-weight: 700;
+  font-size: 1rem;
+  color: var(--muted);
+  cursor: pointer;
+  border-radius: 0.75rem;
+  transition: var(--transition-smooth);
+}
+.tab-btn:hover {
+  color: var(--pure-white);
+}
+.tab-btn.active {
+  background: linear-gradient(135deg, var(--gold-dark), var(--gold));
+  color: var(--pure-white);
+  box-shadow: var(--shadow-glow);
+}
+.tab-btn:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+
+
+/* ────────────────────────────────────────
+   9. INTERACTIVE VIEW PANELS STATES
+──────────────────────────────────────── */
+.form-view {
+  display: none;
+}
+.form-view.active {
+  display: block;
+  animation: formViewFadeIn 0.4s ease forwards;
+}
+
+@keyframes formViewFadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.form-title {
+  font-size: 1.8rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  margin-bottom: 0.4rem;
+  color: var(--pure-white);
+}
+
+.form-subtitle {
+  font-size: 0.95rem;
+  color: var(--muted);
+  margin-bottom: 2rem;
+}
+
+
+/* ────────────────────────────────────────
+   10. INPUT CONSTRUCTS & MOCK ELEMENT HOOKS
+──────────────────────────────────────── */
+.input-container {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 1.4rem;
+  position: relative;
+}
+
+.form-label {
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 0.5rem;
+  color: var(--muted);
+}
+
+.label-row-flex {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.forgot-link {
+  font-size: 0.85rem;
+  color: var(--gold);
+  text-decoration: none;
+}
+.forgot-link:hover {
+  text-decoration: underline;
+  color: var(--gold-light);
+}
+
+.input-field-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.field-icon {
+  position: absolute;
+  left: 1.2rem;
+  color: var(--muted);
+  font-size: 1.05rem;
+  pointer-events: none;
+  transition: var(--transition-smooth);
+}
+
+.form-input {
+  width: 100%;
+  padding: 1rem 1.2rem 1rem 3.2rem;
+  font-family: 'Roboto Condensed', sans-serif;
+  font-size: 1rem;
+  background-color: var(--lead);
+  border: 1px solid var(--border);
+  border-radius: 0.85rem;
+  color: var(--pure-white);
+  box-shadow: var(--shadow-input);
+  transition: var(--transition-smooth);
+}
+.form-input::placeholder {
+  color: rgba(255, 255, 255, 0.2);
+}
+
+/* Form focus framework */
+.form-input:focus {
+  outline: none;
+  border-color: var(--gold);
+  background-color: var(--lead);
+  box-shadow: var(--shadow-glow);
+}
+.form-input:focus + .field-icon {
+  color: var(--gold);
+}
+
+/* Invalid State styling updates */
+.input-container.invalid .form-input {
+  border-color: var(--danger);
+  background-color: var(--danger-pale);
+}
+.input-container.invalid .field-icon {
+  color: var(--danger);
+}
+
+
+/* ────────────────────────────────────────
+   11. DYNAMIC EYE BUTTONS
+──────────────────────────────────────── */
+.password-toggle-btn {
+  position: absolute;
+  right: 1.2rem;
+  background: none;
+  border: none;
+  color: var(--muted);
+  cursor: pointer;
+  font-size: 1.1rem;
+  padding: 0.2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: var(--transition-smooth);
+}
+.password-toggle-btn:hover {
+  color: var(--gold);
+}
+
+
+/* ────────────────────────────────────────
+   12. ACCESSIBLE ACCURATE CHECKBOX MATRIX
+──────────────────────────────────────── */
+.checkbox-row-container {
+  margin: 1.5rem 0;
+}
+
+.custom-checkbox-label {
+  display: inline-flex;
+  align-items: center;
+  font-size: 0.95rem;
+  color: var(--muted);
+  cursor: pointer;
+  user-select: none;
+  position: relative;
+}
+
+/* Native input hidden cleanly */
+.custom-checkbox-label input {
+  position: absolute;
+  opacity: 0;
+  width: 0; height: 0;
+}
+
+.checkbox-box-mock {
+  width: 1.3rem;
+  height: 1.3rem;
+  background-color: var(--lead);
+  border: 1px solid var(--border);
+  border-radius: 0.4rem;
+  margin-right: 0.75rem;
+  position: relative;
+  flex-shrink: 0;
+  transition: var(--transition-smooth);
+}
+
+/* Hover state indicator */
+.custom-checkbox-label:hover input ~ .checkbox-box-mock {
+  border-color: var(--gold);
+}
+
+/* Active Checked operations */
+.custom-checkbox-label input:checked ~ .checkbox-box-mock {
+  background: linear-gradient(135deg, var(--gold-dark), var(--gold));
+  border-color: var(--gold);
+  box-shadow: var(--shadow-glow);
+}
+
+/* Checkmark glyph rendering logic */
+.checkbox-box-mock::after {
+  content: "";
+  position: absolute;
+  display: none;
+  left: 0.4rem;
+  top: 0.15rem;
+  width: 0.35rem;
+  height: 0.65rem;
+  border: solid var(--pure-white);
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+.custom-checkbox-label input:checked ~ .checkbox-box-mock::after {
+  display: block;
+}
+
+/* Focus alignment tracking */
+.custom-checkbox-label input:focus-visible ~ .checkbox-box-mock {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+
+
+/* ────────────────────────────────────────
+   13. STRENGTH METER SUITE GRAPHICS
+──────────────────────────────────────── */
+.strength-meter-container {
+  margin-top: 0.6rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.strength-bar-track {
+  height: 0.35rem;
+  background-color: var(--lead);
+  border-radius: 1rem;
+  overflow: hidden;
+  border: 1px solid var(--border);
+}
+
+.strength-fill {
+  height: 100%;
+  width: 0%;
+  background-color: transparent;
+  border-radius: 1rem;
+  transition: width 0.4s ease, background-color 0.4s ease;
+}
+
+.strength-label {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+
+/* ────────────────────────────────────────
+   14. ACTION SUBMIT CONTROLS
+──────────────────────────────────────── */
+.submit-btn {
+  width: 100%;
+  padding: 1.1rem;
+  background: linear-gradient(135deg, var(--gold-dark), var(--gold));
+  border: none;
+  border-radius: 0.85rem;
+  font-family: 'Roboto Condensed', sans-serif;
+  font-weight: 700;
+  font-size: 1.1rem;
+  color: var(--pure-white);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  box-shadow: var(--shadow-glow);
+  transition: var(--transition-smooth);
+}
+.submit-btn:hover {
+  filter: brightness(1.15);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(129, 140, 248, 0.4);
+}
+.submit-btn:active {
+  transform: translateY(0);
+}
+.submit-btn:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+
+
+/* ────────────────────────────────────────
+   15. ALTERNATIVE OAUTH BAR INTEGRATIONS
+──────────────────────────────────────── */
+.oauth-divider-bar {
+  display: flex;
+  align-items: center;
+  text-align: center;
+  margin: 1.8rem 0;
+  color: rgba(255, 255, 255, 0.15);
+}
+.oauth-divider-bar::before,
+.oauth-divider-bar::after {
+  content: '';
+  flex: 1;
+  border-bottom: 1px solid var(--border);
+}
+.oauth-divider-bar span {
+  padding: 0 1rem;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--muted);
+}
+
+.oauth-cluster-grid {
+  display: flex;
+  gap: 1rem;
+}
+
+.social-btn {
+  flex: 1;
+  padding: 0.85rem;
+  background-color: var(--lead);
+  border: 1px solid var(--border);
+  border-radius: 0.75rem;
+  font-family: 'Roboto Condensed', sans-serif;
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: var(--pure-white);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  transition: var(--transition-smooth);
+}
+.social-btn:hover {
+  background-color: var(--hint-yellow);
+  border-color: var(--gold);
+  transform: translateY(-1px);
+}
+.social-btn:focus-visible {
+  outline: 2px solid var(--gold);
+}
+
+
+/* ────────────────────────────────────────
+   16. ERROR VALIDATION LABELS FIELD
+──────────────────────────────────────── */
+.validation-message {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--danger);
+  margin-top: 0.35rem;
+  min-height: 1rem;
+}
+
+
+/* ────────────────────────────────────────
+   17. SYSTEM FOOTER LEGAL ANCHOR PROTOCOLS
+──────────────────────────────────────── */
+.form-footer-note {
+  margin-top: 2.5rem;
+  font-size: 0.85rem;
+  color: var(--muted);
+  text-align: center;
+}
+.form-footer-note a {
+  color: var(--muted);
+  text-decoration: none;
+  transition: var(--transition-smooth);
+}
+.form-footer-note a:hover {
+  color: var(--gold);
+  text-decoration: underline;
+}
+
+
+/* ────────────────────────────────────────
+   18. SUCCESS SYSTEM OVERLAY WIDGETS
+──────────────────────────────────────── */
+.success-overlay {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background-color: rgba(10, 11, 20, 0.85);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  z-index: 10000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: structuralFadeIn 0.3s ease forwards;
+}
+
+@keyframes structuralFadeIn {
+  from { opacity: 0; } to { opacity: 1; }
+}
+
+.success-card {
+  background-color: var(--hint-yellow);
+  border: 1px solid var(--border);
+  border-radius: 2rem;
+  padding: 3rem;
+  width: 90%;
+  max-width: 400px;
+  text-align: center;
+  box-shadow: var(--shadow-card);
+  animation: structuralScaleUp 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+@keyframes structuralScaleUp {
+  from { transform: scale(0.8); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+.success-icon-ring {
+  width: 4.5rem;
+  height: 4.5rem;
+  background-color: var(--success-pale);
+  border: 2px solid var(--success);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 1.5rem;
+  box-shadow: 0 0 20px rgba(52, 211, 153, 0.2);
+}
+
+.success-check {
+  font-size: 1.8rem;
+  color: var(--success);
+  animation: checkGlyphPop 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) 0.2s both;
+}
+
+@keyframes checkGlyphPop {
+  from { transform: scale(0) rotate(-20deg); opacity: 0; }
+  to { transform: scale(1) rotate(0deg); opacity: 1; }
+}
+
+.success-title {
+  font-size: 1.6rem;
+  font-weight: 800;
+  margin-bottom: 0.5rem;
+  color: var(--pure-white);
+}
+
+.success-msg {
+  font-size: 0.95rem;
+  color: var(--muted);
+  margin-bottom: 2rem;
+}
+
+.success-progress-bar {
+  height: 0.4rem;
+  background-color: var(--lead);
+  border-radius: 1rem;
+  overflow: hidden;
+  border: 1px solid var(--border);
+}
+
+.success-progress-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(to right, var(--success), #6ee7b7);
+  border-radius: 1rem;
+}
+
+
+/* ────────────────────────────────────────
+   19. STRUCTURAL NOTIFICATION TOAST SUITE
+──────────────────────────────────────── */
+.toast {
+  position: fixed;
+  bottom: 2rem;
+  right: 2rem;
+  background-color: var(--lead);
+  border: 1px solid var(--border);
+  padding: 1rem 1.5rem;
+  border-radius: 0.85rem;
+  box-shadow: var(--shadow-card), var(--shadow-glow);
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  z-index: 10050;
+  animation: toastSlideIn 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+
+@keyframes toastSlideIn {
+  from { transform: translateY(50px) scale(0.9); opacity: 0; }
+  to { transform: translateY(0) scale(1); opacity: 1; }
+}
+
+.toast i {
+  color: var(--gold);
+  font-size: 1.15rem;
+}
+
+.toast span {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--pure-white);
+}
+
+
+/* ────────────────────────────────────────
+   20. RESPONSIVE — Tablet Medium Breakpoint
+──────────────────────────────────────── */
+@media (max-width: 900px) {
+  /* Hide brand panel, show only form */
+  .page-wrapper { grid-template-columns: 1fr; }
+
+  .brand-panel { display: none; }
+
+  .form-panel {
+    padding: 5rem 1.2rem 3rem;
+    min-height: 100vh;
+    justify-content: flex-start;
+    padding-top: 6rem;
+  }
+
+  .form-card { max-width: 480px; margin: 0 auto; }
+}
+
+
+/* ────────────────────────────────────────
+   21. RESPONSIVE — Mobile (max-width: 480px)
+──────────────────────────────────────── */
+@media (max-width: 480px) {
+  .form-panel { padding: 5rem 1rem 2rem; }
+
+  .form-card {
+    padding: 1.8rem 1.4rem;
+    border-radius: 1.5rem;
+  }
+
+  .form-title { font-size: 1.5rem; }
+
+  .social-btn {
+    font-size: 0;     /* Hide text on very small screens */
+    flex: none;
+    width: 52px; height: 52px;
+    border-radius: 50%;
+  }
+  .social-btn i { font-size: 1.2rem; margin: 0; }
+  .oauth-cluster-grid { justify-content: center; gap: 1.5rem; }
+}

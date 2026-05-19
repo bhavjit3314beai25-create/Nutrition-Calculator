@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>NutriCalc Pro — Premium Calorie Tracker & Health Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,400&family=Sora:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer"/>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+  <header id="main-header">
+    <nav class="navbar wrapper">
+      <a href="#hero" class="logo" aria-label="NutriCalc Pro Home">
+        <span class="logo-icon">🥗</span>NutriCalc <span class="logo-badge-pro">PRO</span>
+      </a>
+      
+      <div class="nav-links" id="navbar-links-rail">
+        <button onclick="smoothScroll('calorie')" class="nav-item-anchor">Calorie Tracker</button>
+        <button onclick="smoothScroll('bmi')" class="nav-item-anchor">BMI Calculator</button>
+        <button onclick="smoothScroll('food')" class="nav-item-anchor">Food Log</button>
+        <button onclick="smoothScroll('history')" class="nav-item-anchor">History Analytics</button>
+        <a href="form.html" class="nav-item-anchor-cta">Sign In</a>
+      </div>
+
+      <div class="navbar-action-cluster">
+        <button type="button" class="theme-toggle-interactive-btn" id="system-theme-toggle-node" aria-label="Toggle structural color mode" title="Switch structural system theme mode">
+          <i class="fa-solid fa-moon"></i>
+        </button>
+        <button type="button" class="hamburger" id="mobile-menu-hamburger-toggle" aria-label="Toggle navigation interface layout" aria-expanded="false">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <div class="mobile-navigation-drawer" id="mobile-drawer-node-container">
+    <button onclick="smoothScroll('calorie'); toggleMobileMenuDrawer();">Calorie Tracker</button>
+    <button onclick="smoothScroll('bmi'); toggleMobileMenuDrawer();">BMI Calculator</button>
+    <button onclick="smoothScroll('food'); toggleMobileMenuDrawer();">Food Log</button>
+    <button onclick="smoothScroll('history'); toggleMobileMenuDrawer();">History Analytics</button>
+    <a href="form.html" style="text-align: center; margin-top: 1rem; padding: 0.8rem;" class="nav-item-anchor-cta">Sign In</a>
+  </div>
+
+  <main>
+    <section class="hero" id="hero">
+      <div class="wrapper hero-inner">
+        <div class="hero-content">
+          <div class="pill-announcement-badge">
+            <span class="pulse-indicator-dot"></span> Active Tracker..
+          </div>
+          <h1>Track your <span class="gradient-text-span">nutrition</span>,<br/>reach your goals.</h1>
+          <p class="hero-lead-paragraph">
+            An advanced health dashboard featuring a precise calorie tracker, full biometric index calculator, and a real-time meal logging database.
+          </p>
+          <div class="hero-actions">
+            <button onclick="smoothScroll('calorie')" class="btn btn-primary">Calculate Calories</button>
+            <button onclick="smoothScroll('food')" class="btn btn-secondary">Open Food Log</button>
+          </div>
+          <div class="hero-stats-banner">
+            <div class="stat-mini-node">
+              <strong>40+</strong>
+              <span>Verified Foods</span>
+            </div>
+            <div class="stat-mini-node">
+              <strong>100%</strong>
+              <span>Local Privacy</span>
+            </div>
+            <div class="stat-mini-node">
+              <strong>3-in-1</strong>
+              <span>Health Stack</span>
+            </div>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <img src="https://cdn-icons-png.flaticon.com/512/1046/1046857.png" alt="Calorie Calculator Icon" class="main-hero-icon" height="350px"/>
+          <div class="floating-abstract-card card-v1">
+            <i class="fa-solid fa-heart-pulse icon-v1"></i>
+            <div>
+              <h4>Calorie Calculator</h4>
+              <p>Mifflin-St Jeor Formula</p>
+            </div>
+          </div>
+          <div class="floating-abstract-card card-v2">
+            <img src="https://cdn-icons-png.flaticon.com/512/1046/1046857.png" alt="BMI Calculator Icon" class="icon-v2"/>
+            <div>
+              <h4>Food Journal</h4>
+              <p>Real-time Macro Tracker</p>
+            </div>
+          </div>
+          <div class="main-hero-composited-mesh"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="calorie">
+      <div class="wrapper">
+        <div class="section-header-block">
+          <h2>Daily Calorie Calculator</h2>
+          <p>Find your Basal Metabolic Rate (BMR) and Total Daily Energy Expenditure (TDEE) based on your body metrics and daily activity level.</p>
+        </div>
+
+        <div class="grid-2">
+          <div class="interactive-card-panel">
+            <form id="calorie-form" onsubmit="return false;">
+              <div class="form-row-flex-cluster">
+                <div class="input-group-stack split-2">
+                  <label>Gender Archetype</label>
+                  <div class="segmented-control-wrapper">
+                    <button type="button" class="segment-btn active" id="gender-male-trigger" onclick="setCalorieGender('male')">Male</button>
+                    <button type="button" class="segment-btn" id="gender-female-trigger" onclick="setCalorieGender('female')">Female</button>
+                  </div>
+                </div>
+                <div class="input-group-stack split-2">
+                  <label>Measurement System</label>
+                  <div class="segmented-control-wrapper">
+                    <button type="button" class="segment-btn active" id="cal-unit-metric-trigger" onclick="setCalorieUnitMode('metric')">Metric (cm / kg)</button>
+                    <button type="button" class="segment-btn" id="cal-unit-imperial-trigger" onclick="setCalorieUnitMode('imperial')">Imperial (ft / in / lbs)</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="form-row-flex-cluster">
+                <div class="input-group-stack">
+                  <label for="cal-age-node">Age (Years)</label>
+                  <div class="input-icon-wrapper">
+                    <i class="fa-solid fa-cake-candles input-leading-icon"></i>
+                    <input type="number" id="cal-age-node" placeholder="e.g. 25" min="15" max="100" required/>
+                  </div>
+                </div>
+              </div>
+
+              <div id="calorie-metric-inputs-cluster">
+                <div class="form-row-flex-cluster">
+                  <div class="input-group-stack split-2">
+                    <label for="cal-height-metric-node">Height (cm)</label>
+                    <div class="input-icon-wrapper">
+                      <i class="fa-solid fa-ruler-vertical input-leading-icon"></i>
+                      <input type="number" id="cal-height-metric-node" placeholder="e.g. 175" min="100" max="250"/>
+                    </div>
+                  </div>
+                  <div class="input-group-stack split-2">
+                    <label for="cal-weight-metric-node">Weight (kg)</label>
+                    <div class="input-icon-wrapper">
+                      <i class="fa-solid fa-weight-scale input-leading-icon"></i>
+                      <input type="number" id="cal-weight-metric-node" placeholder="e.g. 70" min="30" max="300"/>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div id="calorie-imperial-inputs-cluster" style="display: none;">
+                <div class="form-row-flex-cluster">
+                  <div class="input-group-stack split-3">
+                    <label for="cal-height-ft-node">Height (Feet)</label>
+                    <input type="number" id="cal-height-ft-node" placeholder="ft" min="3" max="8"/>
+                  </div>
+                  <div class="input-group-stack split-3">
+                    <label for="cal-height-in-node">Height (Inches)</label>
+                    <input type="number" id="cal-height-in-node" placeholder="in" min="0" max="11"/>
+                  </div>
+                  <div class="input-group-stack split-3">
+                    <label for="cal-weight-lbs-node">Weight (Pounds)</label>
+                    <input type="number" id="cal-weight-lbs-node" placeholder="lbs" min="50" max="700"/>
+                  </div>
+                </div>
+              </div>
+
+              <div class="form-row-flex-cluster">
+                <div class="input-group-stack">
+                  <label for="cal-activity-coefficient">Activity Level</label>
+                  <div class="input-icon-wrapper">
+                    <i class="fa-solid fa-person-running input-leading-icon"></i>
+                    <select id="cal-activity-coefficient">
+                      <option value="1.2">Sedentary (little or no exercise)</option>
+                      <option value="1.375">Lightly Active (exercise 1-3 days/week)</option>
+                      <option value="1.55">Moderately Active (exercise 3-5 days/week)</option>
+                      <option value="1.725">Very Active (heavy exercise 6-7 days/week)</option>
+                      <option value="1.9">Extra Active (very heavy exercise or physical job)</option>
+                    </select>
+                  </div>
+                </div>
+              </div>
+
+              <button type="button" class="btn btn-primary btn-full" onclick="runCalorieMatrixCalculations()">Calculate Daily Calories</button>
+            </form>
+          </div>
+
+          <div class="diagnostic-output-panel display-fallback-state" id="calorie-output-panel-fallback">
+            <div class="fallback-empty-prompt-state">
+              <i class="fa-solid fa-calculator fallback-icon-spin"></i>
+              <h3>Awaiting Measurements</h3>
+              <p>Enter your details in the panel and click calculate to view your personalized nutritional targets.</p>
+            </div>
+          </div>
+
+          <div class="diagnostic-output-panel" id="calorie-output-panel-results" style="display: none;">
+            <h3 class="output-panel-headline">Your Caloric Results</h3>
+            
+            <div class="primary-macro-metric-card-hero">
+              <span class="metric-descriptor-label">Total Daily Energy Expenditure (TDEE)</span>
+              <div class="hero-numerical-display" id="render-tdee-numerical-node">0</div>
+              <span class="metric-unit-tag">kcal / day</span>
+            </div>
+
+            <div class="secondary-metrics-horizontal-grid">
+              <div class="secondary-metric-card-node">
+                <span>Basal Metabolic Rate (BMR)</span>
+                <strong id="render-bmr-numerical-node">0 kcal</strong>
+              </div>
+              <div class="secondary-metric-card-node">
+                <span>Active Burn</span>
+                <strong id="render-active-thermogenesis-node">0 kcal</strong>
+              </div>
+            </div>
+
+            <h4 style="margin: 1.5rem 0 0.8rem; font-family:'Sora',sans-serif; font-size:1.1rem;">Recommended Targets by Goal</h4>
+            <div class="thermodynamic-goals-vertical-stack">
+              <div class="goal-vector-row-card item-deficit">
+                <div class="goal-identity-meta">
+                  <i class="fa-solid fa-arrow-down-long goal-icon"></i>
+                  <div>
+                    <strong>Weight Loss Protocol</strong>
+                    <span>Caloric deficit for fat loss</span>
+                  </div>
+                </div>
+                <div class="goal-numerical-payload" id="render-goal-deficit-node">0 kcal</div>
+              </div>
+
+              <div class="goal-vector-row-card item-maintenance">
+                <div class="goal-identity-meta">
+                  <i class="fa-solid fa-equals goal-icon"></i>
+                  <div>
+                    <strong>Weight Maintenance Matrix</strong>
+                    <span>Energy balance for stabilization</span>
+                  </div>
+                </div>
+                <div class="goal-numerical-payload" id="render-goal-maintenance-node">0 kcal</div>
+              </div>
+
+              <div class="goal-vector-row-card item-surplus">
+                <div class="goal-identity-meta">
+                  <i class="fa-solid fa-arrow-up-long goal-icon"></i>
+                  <div>
+                    <strong>Muscle Gain Protocol</strong>
+                    <span>Caloric surplus for hypertrophy</span>
+                  </div>
+                </div>
+                <div class="goal-numerical-payload" id="render-goal-surplus-node">0 kcal</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="bmi">
+      <div class="wrapper">
+        <div class="section-header-block">
+          <h2>BMI Calculator & Biometric Index</h2>
+          <p>Instantly evaluate your Body Mass Index (BMI) using standardized weight-to-height ratio classifications.</p>
+        </div>
+
+        <div class="grid-2">
+          <div class="interactive-card-panel">
+            <form id="bmi-form" onsubmit="return false;">
+              <div class="form-row-flex-cluster">
+                <div class="input-group-stack">
+                  <label>Measurement System</label>
+                  <div class="segmented-control-wrapper">
+                    <button type="button" class="segment-btn active" id="bmi-unit-metric-trigger" onclick="setBmiUnitMode('metric')">Metric System</button>
+                    <button type="button" class="segment-btn" id="bmi-unit-imperial-trigger" onclick="setBmiUnitMode('imperial')">Imperial System</button>
+                  </div>
+                </div>
+              </div>
+
+              <div id="bmi-metric-inputs-cluster">
+                <div class="form-row-flex-cluster">
+                  <div class="input-group-stack split-2">
+                    <label for="bmi-height-metric-node">Height (cm)</label>
+                    <div class="input-icon-wrapper">
+                      <i class="fa-solid fa-ruler input-leading-icon"></i>
+                      <input type="number" id="bmi-height-metric-node" placeholder="e.g. 175" min="100" max="250"/>
+                    </div>
+                  </div>
+                  <div class="input-group-stack split-2">
+                    <label for="bmi-weight-metric-node">Weight (kg)</label>
+                    <div class="input-icon-wrapper">
+                      <i class="fa-solid fa-weight-scale input-leading-icon"></i>
+                      <input type="number" id="bmi-weight-metric-node" placeholder="e.g. 70" min="30" max="300"/>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div id="bmi-imperial-inputs-cluster" style="display: none;">
+                <div class="form-row-flex-cluster">
+                  <div class="input-group-stack split-3">
+                    <label for="bmi-height-ft-node">Height (Feet)</label>
+                    <input type="number" id="bmi-height-ft-node" placeholder="ft" min="3" max="8"/>
+                  </div>
+                  <div class="input-group-stack split-3">
+                    <label for="bmi-height-in-node">Height (Inches)</label>
+                    <input type="number" id="bmi-height-in-node" placeholder="in" min="0" max="11"/>
+                  </div>
+                  <div class="input-group-stack split-3">
+                    <label for="bmi-weight-lbs-node">Weight (Pounds)</label>
+                    <input type="number" id="bmi-weight-lbs-node" placeholder="lbs" min="50" max="700"/>
+                  </div>
+                </div>
+              </div>
+
+              <button type="button" class="btn btn-primary btn-full" onclick="runBodyMassIndexDiagnostics()">Calculate BMI Score</button>
+            </form>
+          </div>
+
+          <div class="diagnostic-output-panel display-fallback-state" id="bmi-output-panel-fallback">
+            <div class="fallback-empty-prompt-state">
+              <i class="fa-solid fa-heart-pulse fallback-icon-pulse"></i>
+              <h3>Awaiting Biometric Data</h3>
+              <p>Enter your height and weight measurements to instantly see your health analysis and visual gauge results.</p>
+            </div>
+          </div>
+
+          <div class="diagnostic-output-panel" id="bmi-output-panel-results" style="display: none;">
+            <h3 class="output-panel-headline">Your BMI Results</h3>
+
+            <div class="primary-macro-metric-card-hero bmi-dynamic-accent-container">
+              <span class="metric-descriptor-label">Computed Body Mass Index</span>
+              <div class="hero-numerical-display" id="render-bmi-numerical-node">0.0</div>
+              <span class="metric-unit-tag" id="render-bmi-classification-badge">Evaluation Pending</span>
+            </div>
+
+            <div class="clinical-index-spectrum-bar-wrapper">
+              <div class="clinical-spectrum-labels-row">
+                <span>18.5</span><span>24.9</span><span>29.9</span>
+              </div>
+              <div class="spectrum-bar-base-track">
+                <div class="spectrum-bar-interactive-pointer" id="bmi-spectrum-pointer-node"></div>
+              </div>
+              <div class="spectrum-zones-legend-row">
+                <span class="zone-tag-lbl">Under</span>
+                <span class="zone-tag-lbl">Normal</span>
+                <span class="zone-tag-lbl">Over</span>
+                <span class="zone-tag-lbl">Obese</span>
+              </div>
+            </div>
+
+            <div class="biometric-analysis-advisory-box">
+              <h5><i class="fa-solid fa-user-doctor"></i> Fitness Assessment Narrative</h5>
+              <p id="render-bmi-narrative-paragraph-node">Provide metrics to view your complete biometric analysis.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="food">
+      <div class="wrapper">
+        <div class="section-header-block">
+          <h2>Daily Food & Macro Ledger</h2>
+          <p>Search foods from the database, track your portions, and monitor your total macronutrient distribution in real time.</p>
+        </div>
+
+        <div class="dashboard-ledger-grid">
+          <div class="ledger-interactive-search-console-panel">
+            <div class="search-input-container-box">
+              <i class="fa-solid fa-magnifying-glass search-icon-element"></i>
+              <input type="text" id="food-search-query-input-node" placeholder="Search food database (e.g. Oats, Egg, Paneer, Chicken, Apple)..." oninput="handleSearchInputDrivenFiltering()"/>
+            </div>
+
+            <div class="category-scroll-rail-wrapper" id="category-filter-rail">
+              <button type="button" class="pill active" onclick="filterFoodCategorySystemLevel('all')">All Foods</button>
+              <button type="button" class="pill" onclick="filterFoodCategorySystemLevel('indian')">Indian Cuisine</button>
+              <button type="button" class="pill" onclick="filterFoodCategorySystemLevel('protein')">High Protein</button>
+              <button type="button" class="pill" onclick="filterFoodCategorySystemLevel('snacks')">Snacks & Fast Food</button>
+              <button type="button" class="pill" onclick="filterFoodCategorySystemLevel('staples')">Staples & Bakery</button>
+            </div>
+
+            <div class="database-records-render-scroller-node" id="database-records-render-scroller-node"></div>
+          </div>
+
+          <div class="ledger-active-journal-panel">
+            <div class="journal-header-meta-row">
+              <h3>Today's Logged Meals</h3>
+              <button type="button" class="btn-clear-action" onclick="flushActiveDayLedgerCollection()" title="Flush entire structural session record collection">
+                <i class="fa-solid fa-trash-can"></i> Clear All
+              </button>
+            </div>
+
+            <div id="journal-empty-prompt-state-node" class="journal-empty-prompt-state-node">
+              <i class="fa-solid fa-basket-shopping text-muted" style="font-size: 3rem; margin-bottom: 1rem;"></i>
+              <p>Your food log is empty. Search and add items from the selection panel to build your daily calorie profile.</p>
+            </div>
+
+            <div id="journal-active-elements-root" style="display: none;">
+              <div class="macro-circle-container">
+                <div class="macro-circle-widget-box" style="--macro-color: var(--accent-primary);">
+                  <div class="numerical-overlay"><span id="summary-render-calories">0</span><small>kcal</small></div>
+                  <span>Calories</span>
+                </div>
+                <div class="macro-circle-widget-box" style="--macro-color: #3b82f6;">
+                  <div class="numerical-overlay"><span id="summary-render-protein">0</span><small>g</small></div>
+                  <span>Protein</span>
+                </div>
+                <div class="macro-circle-widget-box" style="--macro-color: #eab308;">
+                  <div class="numerical-overlay"><span id="summary-render-carbs">0</span><small>g</small></div>
+                  <span>Carbs</span>
+                </div>
+                <div class="macro-circle-widget-box" style="--macro-color: #ef4444;">
+                  <div class="numerical-overlay"><span id="summary-render-fats">0</span><small>g</small></div>
+                  <span>Fats</span>
+                </div>
+              </div>
+
+              <div class="macro-explainer-grid">
+                <div class="macro-explainer-item">
+                  <span class="macro-explainer-label"><i class="fa-solid fa-wheat-awn"></i> Total Fiber:</span>
+                  <strong id="summary-render-fiber">0.0g</strong>
+                </div>
+                <div class="macro-explainer-item">
+                  <span class="macro-explainer-label"><i class="fa-solid fa-cubes"></i> Total Items:</span>
+                  <strong id="summary-render-count">0 items</strong>
+                </div>
+              </div>
+
+              <div class="journal-line-items-scroller-anchor" id="journal-line-items-scroller-anchor"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="hydration-tracker-fluid-card-panel-wrapper">
+          <div class="hydration-meta-details-column">
+            <h4><i class="fa-solid fa-glass-water"></i> Hydration & Water Intake Tracker</h4>
+            <p>Log your fluid intake throughout the day to support cognitive performance and stay physically energized.</p>
+            <div class="hydration-fluid-progress-bar-track">
+              <div class="hydration-fluid-progress-fill-node" id="hydration-fluid-progress-fill-node" style="width: 0%;"></div>
+            </div>
+            <p class="hydration-numerical-status-string">Logged Water: <strong id="render-hydration-numerical-string">0.00 Liters</strong> / Target Blueprint: 3.50 Liters</p>
+          </div>
+          <div class="hydration-interactive-buttons-cluster">
+            <button type="button" class="hydration-action-btn glass-add-250" onclick="incrementHydrationVolumeMatrix(0.25)">
+              <i class="fa-solid fa-plus"></i> +250 mL
+            </button>
+            <button type="button" class="hydration-action-btn glass-add-500" onclick="incrementHydrationVolumeMatrix(0.50)">
+              <i class="fa-solid fa-plus"></i> +500 mL
+            </button>
+            <button type="button" class="hydration-action-btn glass-reset" onclick="resetHydrationVolumeMatrix()" title="Reset volumetric parameters to base state">
+              <i class="fa-solid fa-rotate-left"></i> Reset Tracker
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="history">
+      <div class="wrapper">
+        <div class="section-header-block">
+          <h2>Saved Analytics Vault & Timeline History</h2>
+          <p>Review your historical nutrition history stored locally to track your long-term energy consistency and fitness progress.</p>
+        </div>
+
+        <div class="history-dashboard-grid-layout">
+          <div class="history-control-actions-card-panel">
+            <h4>History Control Unit</h4>
+            <p class="meta-informational-p">Commit today's current journal log directly to local persistent storage below to build out your custom fitness timeline.</p>
+            
+            <button type="button" class="btn btn-secondary btn-full" onclick="commitCurrentJournalSessionToHistoryCache()">
+              <i class="fa-solid fa-cloud-arrow-up"></i> Save Current Log
+            </button>
+            <button type="button" class="btn btn-outline-danger btn-full" style="margin-top:0.75rem;" onclick="purgeEntireHistoricalStorageCache()">
+              <i class="fa-solid fa-dumpster-fire"></i> Delete All History
+            </button>
+
+            <div class="divider-element-hr"></div>
+
+            <h5>Active Progress Insights</h5>
+            <div class="dynamic-systemic-insight-carousel-node" id="dynamic-systemic-insight-carousel-node">
+              <p class="insight-text-paragraph-carrier">Nutritional tracking analysis engine loaded successfully.</p>
+              <div class="carousel-navigation-arrows-row">
+                <button type="button" class="carousel-arrow-btn" onclick="shiftActiveSystemicInsightPointer(-1)" aria-label="Previous insight"><i class="fa-solid fa-chevron-left"></i></button>
+                <button type="button" class="carousel-arrow-btn" onclick="shiftActiveSystemicInsightPointer(1)" aria-label="Next insight"><i class="fa-solid fa-chevron-right"></i></button>
+              </div>
+            </div>
+          </div>
+
+          <div class="history-render-timeline-display-panel">
+            <div class="history-tab-headers-row-wrapper">
+              <button type="button" class="history-tab-trigger active" id="trigger-weekly-history-tab">7-Day Progress View</button>
+              <button type="button" class="history-tab-trigger" id="trigger-monthly-history-tab">30-Day Breakdown</button>
+            </div>
+
+            <div id="history-empty-prompt-state-node" class="history-empty-prompt-state-node">
+              <i class="fa-solid fa-chart-line" style="font-size: 3.5rem; margin-bottom:1rem; opacity: 0.4;"></i>
+              <p>No saved history records found. Save a food log entry from the left control panel to populate your progress charts.</p>
+            </div>
+
+            <div id="history-populated-render-root" style="display: none;">
+              <div class="historical-summary-aggregated-numerical-cards-row">
+                <div class="agg-card">
+                  <span>Total Calories Saved</span>
+                  <strong id="agg-history-calories-render">0 kcal</strong>
+                </div>
+                <div class="agg-card">
+                  <span>Average Daily Protein</span>
+                  <strong id="agg-history-protein-render">0.0g</strong>
+                </div>
+                <div class="agg-card">
+                  <span>Saved Days Logged</span>
+                  <strong id="agg-history-intervals-count">0 Records</strong>
+                </div>
+              </div>
+
+              <div class="history-data-rows-vertical-stack-container" id="history-data-rows-vertical-stack-container"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="workout-suggestions-section">
+      <div class="wrapper">
+        <div class="section-header-block">
+          <h2>Activity Levels & Calorie Expenditure</h2>
+          <p>Incorporate targeted physical activity profiles to adjust your total daily energy goals and burn requirements.</p>
+        </div>
+        <div class="workout-suggestion-grid">
+          <div class="workout-suggestion-card-node item-aerobic">
+            <div class="workout-card-icon-header-box"><i class="fa-solid fa-person-swimming"></i></div>
+            <h4>Cardio & Aerobic Conditioning</h4>
+            <p>Sustained physical exercise optimized to increase heart rate, expand lung capacity, and improve cardiovascular endurance.</p>
+            <span class="burn-rate-badge-pill">Estimated Burn: ~580 kcal/hr</span>
+          </div>
+          <div class="workout-suggestion-card-node item-hypertrophy">
+            <div class="workout-card-icon-header-box"><i class="fa-solid fa-dumbbell"></i></div>
+            <h4>Resistance Training & Hypertrophy</h4>
+            <p>Structured weight and resistance routines designed to increase strength, build skeletal muscle mass, and improve metabolic rate.</p>
+            <span class="burn-rate-badge-pill">Estimated Burn: ~420 kcal/hr</span>
+          </div>
+          <div class="workout-suggestion-card-node item-hiit">
+            <div class="workout-card-icon-header-box"><i class="fa-solid fa-bolt-lightning"></i></div>
+            <h4>High-Intensity Interval Training (HIIT)</h4>
+            <p>Short bursts of intense maximal activity paired with active recovery, designed to maximize post-workout calorie burn.</p>
+            <span class="burn-rate-badge-pill">Estimated Burn: ~750 kcal/hr</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="habits-matrix-section">
+      <div class="wrapper">
+        <div class="section-header-block">
+          <h2>Daily Habits & Wellness Tracker</h2>
+          <p>Establish healthy lifestyle constants to build sustainable momentum and enhance long-term physical well-being.</p>
+        </div>
+        <div class="habits-matrix-row">
+          <div class="habit-metric-tracking-card">
+            <div class="habit-card-icon-lead-element"><i class="fa-solid fa-bed"></i></div>
+            <div>
+              <h4>Sleep & Circadian Rhythm Synchronization</h4>
+              <p>Target 7-8 hours of continuous, quality sleep nightly to manage healthy hormone regulation, recovery speed, and cortisol levels.</p>
+            </div>
+          </div>
+          <div class="habit-metric-tracking-card">
+            <div class="habit-card-icon-lead-element"><i class="fa-solid fa-seedling"></i></div>
+            <div>
+              <h4>Vitamins & Micronutrient Sufficiency</h4>
+              <p>Consume a balanced variety of whole foods, trace minerals, and nutrient-dense fruits or vegetables to support foundational biological health.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="testimonials-academic-section">
+      <div class="wrapper">
+        <div class="section-header-block">
+          <h2>Expert & Academic Reviews</h2>
+          <p>Evaluations from institutional professionals regarding the web dashboard computational integrity and data privacy model.</p>
+        </div>
+        <div class="testimonials-matrix-grid">
+          <blockquote class="peer-review-blockquote-card-node">
+            <p>"The simplified calorie calculation engine alongside the local tracking dashboard creates an excellent platform for data-driven fitness monitoring. A highly effective frontend implementation."</p>
+            <cite>
+              
+              
+            </cite>
+          </blockquote>
+          <blockquote class="peer-review-blockquote-card-node">
+            <p>"By keeping user statistics purely in local browser memory, this tracker provides proper data security parameters without compromising responsive, modern dashboard aesthetics."</p>
+            <cite>
+              
+              
+            </cite>
+          </blockquote>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="main-footer-anchor-node">
+    <div class="wrapper footer-inner-grid">
+      <div class="footer-brand-summary-column">
+        <h4>🥗 NutriCalc Pro Systems</h4>
+        <p>A comprehensive personal health tracker built for accurate tracking. All calculation and data processing parameters remain fully localized to your browser.</p>
+      </div>
+      <div class="footer-links-column">
+        <h5>Health Calculators</h5>
+        <ul class="footer-links-list">
+          <li><button onclick="smoothScroll('calorie')">Calorie Tracker</button></li>
+          <li><button onclick="smoothScroll('bmi')">BMI Calculator</button></li>
+          <li><button onclick="smoothScroll('food')">Food Log</button></li>
+        </ul>
+      </div>
+      <div class="footer-links-column">
+        <h5>Project Documentation</h5>
+        <ul class="footer-links-list">
+          <li><a href="#" onclick="return false;">Project Architecture Blueprint</a></li>
+          <li><a href="#" onclick="return false;">Equations Source Manifest</a></li>
+          <li><a href="#" onclick="return false;">Data Schema Definition</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="wrapper footer-copyright-bottom-bar">
+      <p>&copy; 2026 NutriCalc Pro Institutional Capstone Framework. Open Source MIT Licensing Paradigm.</p>
+      <div class="heart-badge">Designed with 💛 for Professional Jury Review Engineering</div>
+    </div>
+  </footer>
+
+  <div id="app-toast-notification-node" class="premium-toast-wrapper" aria-live="polite">
+    <i class="fa-solid fa-circle-info" id="toast-icon-carrier"></i>
+    <span id="toast-message-carrier">System processes running accurately.</span>
+  </div>
+
+  <button type="button" class="floating-back-to-top-fab" id="scroll-to-top-fab-node" title="Scroll back to top framework anchor" aria-label="Scroll to top">
+    <i class="fa-solid fa-arrow-up"></i>
+  </button>
+
+  <script src="script.js"></script>
+</body>
+</html>
