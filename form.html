@@ -72,209 +72,155 @@
             aria-controls="panelSignUp"
             onclick="switchTab('signup')"
           >
-            Create Account
+            Sign Up
           </button>
         </div>
 
         <div class="form-view active" id="panelSignIn" role="tabpanel" aria-labelledby="tabSignIn">
-          <h1 class="form-title">Welcome Back</h1>
-          <p class="form-subtitle">Access your personal metabolic blueprint vault.</p>
+          <header>
+            <h1 class="form-title">Welcome Back</h1>
+            <p class="form-subtitle">Access your premium dietary tracking console framework.</p>
+          </header>
 
           <form id="formSignIn" onsubmit="handleSignInSubmit(event)">
             <div class="input-container">
-              <label for="siEmail" class="form-label">Email Address</label>
+              <label href="#" for="siEmail" class="form-label">Email Address Reference</label>
               <div class="input-field-wrapper">
                 <i class="fa-solid fa-envelope field-icon" aria-hidden="true"></i>
-                <input 
-                  type="email" 
-                  id="siEmail" 
-                  class="form-input" 
-                  placeholder="name@example.com" 
-                  required
-                />
+                <input type="email" id="siEmail" class="form-input" placeholder="name@example.com" required />
               </div>
               <div class="validation-message" id="siEmailErr"></div>
             </div>
 
             <div class="input-container">
-              <div class="label-row-flex">
-                <label for="siPassword" class="form-label">Password</label>
-                <a href="#" class="forgot-link" onclick="triggerPasswordReset()">Forgot?</a>
+              <div class="label-row-split">
+                <label for="siPassword" class="form-label">Secure Access Keyphrase</label>
+                <a href="#" class="inline-form-link" onclick="showToast('Password recovery vectors are restricted in sandbox environments.', 'fa-triangle-exclamation'); return false;">Forgot Key?</a>
               </div>
               <div class="input-field-wrapper">
                 <i class="fa-solid fa-lock field-icon" aria-hidden="true"></i>
-                <input 
-                  type="password" 
-                  id="siPassword" 
-                  class="form-input" 
-                  placeholder="••••••••" 
-                  required
-                />
-                <button 
-                  type="button" 
-                  class="password-toggle-btn" 
-                  onclick="togglePasswordVisibility('siPassword', this)" 
-                  aria-label="Reveal clear password characters"
-                >
-                  <i class="fa-solid fa-eye"></i>
+                <input type="password" id="siPassword" class="form-input" placeholder="••••••••" required />
+                <button type="button" class="eye-toggle-btn" onclick="togglePasswordVisibility('siPassword', this)" aria-label="Toggle password visibility">
+                  <i class="fa-solid fa-eye" aria-hidden="true"></i>
                 </button>
               </div>
               <div class="validation-message" id="siPasswordErr"></div>
             </div>
 
-            <div class="checkbox-row-container">
+            <div class="form-actions-row">
               <label class="custom-checkbox-label">
-                <input type="checkbox" id="siRemember"/>
-                <span class="checkbox-box-mock"></span>
-                Keep me signed in for 30 cycles
+                <input type="checkbox" id="siRemember" checked />
+                <div class="checkbox-box-mock" aria-hidden="true"></div>
+                <span>Remember this terminal state</span>
               </label>
             </div>
 
             <button type="submit" class="submit-btn">
               <span>Instantiate Authentication</span>
-              <i class="fa-solid fa-right-to-bracket"></i>
+              <i class="fa-solid fa-arrow-right-to-bracket" aria-hidden="true"></i>
             </button>
           </form>
-
-          <div class="oauth-divider-bar">
-            <span>Or correlate security profiles</span>
-          </div>
-
-          <div class="oauth-cluster-grid">
-            <button 
-              type="button" 
-              class="social-btn" 
-              onclick="handleOauthPipeline('Google')" 
-              aria-label="Sign in via Google"
-            >
-              <i class="fa-brands fa-google" aria-hidden="true"></i>
-              Google
-            </button>
-            <button 
-              type="button" 
-              class="social-btn" 
-              onclick="handleOauthPipeline('Apple')" 
-              aria-label="Sign in via Apple"
-            >
-              <i class="fa-brands fa-apple" aria-hidden="true"></i>
-              Apple
-            </button>
-          </div>
         </div>
 
         <div class="form-view" id="panelSignUp" role="tabpanel" aria-labelledby="tabSignUp" hidden>
-          <h1 class="form-title">Establish Profile</h1>
-          <p class="form-subtitle">Instantiate your institutional biometric tracking timeline.</p>
+          <header>
+            <h1 class="form-title">Create Account</h1>
+            <p class="form-subtitle">Register a new cryptographic profile on our ledger networks.</p>
+          </header>
 
           <form id="formSignUp" onsubmit="handleSignUpSubmit(event)">
             <div class="input-container">
-              <label for="suName" class="form-label">Full Name Archetype</label>
+              <label for="suName" class="form-label">User Alias Signature</label>
               <div class="input-field-wrapper">
                 <i class="fa-solid fa-user field-icon" aria-hidden="true"></i>
-                <input 
-                  type="text" 
-                  id="suName" 
-                  class="form-input" 
-                  placeholder="Alexander Thorne" 
-                />
+                <input type="text" id="suName" class="form-input" placeholder="Alex Mercer" required />
               </div>
               <div class="validation-message" id="suNameErr"></div>
             </div>
 
             <div class="input-container">
-              <label for="suEmail" class="form-label">Email Address Reference</label>
+              <label href="#" for="suEmail" class="form-label">Email Address Reference</label>
               <div class="input-field-wrapper">
                 <i class="fa-solid fa-envelope field-icon" aria-hidden="true"></i>
-                <input 
-                  type="email" 
-                  id="suEmail" 
-                  class="form-input" 
-                  placeholder="alex@domain.edu" 
-                  required
-                />
+                <input type="email" id="suEmail" class="form-input" placeholder="alex@domain.edu" required />
               </div>
               <div class="validation-message" id="suEmailErr"></div>
             </div>
 
             <div class="input-container">
-              <label for="suPassword" class="form-label">Secure Access Keyphrase</label>
+              <label href="#" for="suPassword" class="form-label">Secure Access Keyphrase</label>
               <div class="input-field-wrapper">
                 <i class="fa-solid fa-lock field-icon" aria-hidden="true"></i>
-                <input 
-                  type="password" 
-                  id="suPassword" 
-                  class="form-input" 
-                  placeholder="At least 8 chars" 
-                  required
-                  oninput="checkPasswordStrengthLive(this.value)"
-                />
-                <button 
-                  type="button" 
-                  class="password-toggle-btn" 
-                  onclick="togglePasswordVisibility('suPassword', this)" 
-                  aria-label="Reveal clear characters"
-                >
-                  <i class="fa-solid fa-eye"></i>
+                <input type="password" id="suPassword" class="form-input" placeholder="Minimum 6 characters" oninput="evaluatePasswordStrengthStrengthMetric(this.value)" required />
+                <button type="button" class="eye-toggle-btn" onclick="togglePasswordVisibility('suPassword', this)" aria-label="Toggle password visibility">
+                  <i class="fa-solid fa-eye" aria-hidden="true"></i>
                 </button>
               </div>
               
               <div class="strength-meter-container">
-                <div class="strength-bar-track">
+                <div class="strength-bar-bg">
                   <div class="strength-fill" id="strengthFill"></div>
                 </div>
-                <span class="strength-label" id="strengthLabel">Enter a password</span>
+                <div class="strength-meta-text">
+                  <span>Complexity Matrix:</span>
+                  <strong id="strengthLabel">Enter a password</strong>
+                </div>
               </div>
               <div class="validation-message" id="suPasswordErr"></div>
             </div>
 
-            <div class="checkbox-row-container">
+            <div class="form-actions-row">
               <label class="custom-checkbox-label">
-                <input type="checkbox" id="suTerms" required/>
-                <span class="checkbox-box-mock"></span>
-                I endorse the operational project blueprint guidelines.
+                <input type="checkbox" id="suTerms" required />
+                <div class="checkbox-box-mock" aria-hidden="true"></div>
+                <span>I endorse the master operational protocols.</span>
               </label>
               <div class="validation-message" id="suTermsErr"></div>
             </div>
 
-            <button type="submit" class="submit-btn">
-              <span>Register Biometric Account</span>
-              <i class="fa-solid fa-user-plus"></i>
+            <button type="submit" class="submit-btn special-gradient">
+              <span>Register Profile Vector</span>
+              <i class="fa-solid fa-user-plus" aria-hidden="true"></i>
             </button>
           </form>
-
-          <div class="oauth-divider-bar">
-            <span>Or correlate security profiles</span>
-          </div>
-
-          <div class="oauth-cluster-grid">
-            <button 
-              type="button" 
-              class="social-btn" 
-              onclick="handleOauthPipeline('Google')" 
-              aria-label="Sign up via Google"
-            >
-              <i class="fa-brands fa-google" aria-hidden="true"></i>
-              Google
-            </button>
-            <button 
-              type="button" 
-              class="social-btn" 
-              onclick="handleOauthPipeline('Apple')" 
-              aria-label="Sign up via Apple"
-            >
-              <i class="fa-brands fa-apple" aria-hidden="true"></i>
-              Apple
-            </button>
-          </div>
         </div>
 
-      </div><p class="form-footer-note">
+        <div class="divider-rail">
+          <span class="divider-text">Or Synchronize Via Authority Token</span>
+        </div>
+
+        <div class="social-grid">
+          <button 
+            type="button" 
+            class="social-btn" 
+            onclick="handleOauthPipeline('Google')" 
+            aria-label="Sign up via Google"
+          >
+            <i class="fa-brands fa-google" aria-hidden="true"></i>
+            Google
+          </button>
+          <button 
+            type="button" 
+            class="social-btn" 
+            onclick="handleOauthPipeline('Apple')" 
+            aria-label="Sign up via Apple"
+          >
+            <i class="fa-brands fa-apple" aria-hidden="true"></i>
+            Apple
+          </button>
+        </div>
+      </div>
+
+      <p class="form-footer-note">
         Protected by reCAPTCHA &nbsp;·&nbsp;
         <a href="#" onclick="return false">Privacy</a> &nbsp;·&nbsp;
         <a href="#" onclick="return false">Terms</a>
       </p>
 
-    </main></div><div class="success-overlay" id="successOverlay" aria-live="polite" aria-atomic="true" role="status" hidden>
+    </main>
+  </div>
+
+  <div class="success-overlay" id="successOverlay" aria-live="polite" aria-atomic="true" role="status" hidden>
     <div class="success-card">
       <div class="success-icon-ring">
         <i class="fa-solid fa-check success-check" aria-hidden="true"></i>
@@ -287,9 +233,9 @@
     </div>
   </div>
 
-  <div class="toast" id="toast" aria-live="polite" hidden>
+  <div class="toast" id="toast" aria-live="assertive" hidden>
     <i class="fa-solid fa-circle-info" id="toastIcon" aria-hidden="true"></i>
-    <span id="toastMsg">Notification triggered.</span>
+    <span id="toastMsg">Notification message frame payload.</span>
   </div>
 
   <script src="form.js"></script>
