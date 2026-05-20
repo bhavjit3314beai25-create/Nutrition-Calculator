@@ -4,7 +4,6 @@
    Font:  Roboto Condensed (matches NutriCalc main site)
 ════════════════════════════════════════════════════ */
 
-
 /* ────────────────────────────────────────
    1. DESIGN TOKENS
 ──────────────────────────────────────── */
@@ -175,112 +174,123 @@ body {
   transition: var(--transition-smooth);
 }
 .back-home-btn:hover {
-  background-color: rgba(129, 140, 248, 0.2);
+  background-color: rgba(129, 140, 248, 0.15);
   color: var(--pure-white);
-  transform: translateX(-4px);
+  border-color: var(--gold);
   box-shadow: var(--shadow-glow);
 }
 
 .brand-logo {
-  margin-top: 5rem;
   font-size: 2.2rem;
   font-weight: 900;
   letter-spacing: -0.03em;
+  margin-top: 5rem;
   color: var(--pure-white);
-  text-shadow: 0 4px 10px rgba(0,0,0,0.3);
+  text-shadow: 0 4px 12px rgba(0,0,0,0.3);
 }
 
 .brand-headline {
-  margin-top: 2rem;
-  font-size: 2rem;
+  font-size: 1.8rem;
   font-weight: 700;
-  line-height: 1.2;
-  color: var(--gold-light);
+  line-height: 1.25;
+  margin-top: 1.5rem;
+  color: var(--eye-ball);
 }
 
 .brand-tagline {
-  margin-top: 1rem;
-  font-size: 1.05rem;
-  line-height: 1.5;
+  font-size: 1rem;
   color: var(--muted);
+  margin-top: 0.75rem;
+  line-height: 1.5;
 }
 
-
-/* ────────────────────────────────────────
-   6. LEFT SIDE APP METRIC WIDGET
-──────────────────────────────────────── */
+/* Live stats box card setup */
 .metric-tracker-box {
   margin-top: auto;
-  background: rgba(17, 19, 34, 0.6);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
+  background: rgba(10, 11, 20, 0.6);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
   border: 1px solid var(--border);
-  border-radius: 1.25rem;
-  padding: 1.5rem;
+  padding: 1.25rem;
+  border-radius: 1rem;
   box-shadow: var(--shadow-card);
 }
 
 .mt-header {
   display: flex;
-  justify-content: space-between;
+  justify-content: flex-start;
   align-items: center;
+  gap: 0.5rem;
   font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--muted);
   text-transform: uppercase;
   letter-spacing: 0.05em;
-  color: var(--muted);
 }
 
 .mt-badge {
-  background-color: var(--success-pale);
-  color: var(--success);
-  padding: 0.15rem 0.5rem;
+  background-color: rgba(239, 68, 68, 0.2);
+  color: #f87171;
+  font-size: 0.7rem;
+  padding: 0.15rem 0.4rem;
   border-radius: 2rem;
-  font-weight: 700;
-  font-size: 0.75rem;
-  border: 1px solid rgba(52, 211, 153, 0.2);
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  animation: pulseLiveBadge 1.8s infinite ease-in-out;
+}
+
+@keyframes pulseLiveBadge {
+  0%, 100% { opacity: 0.6; }
+  50% { opacity: 1; }
 }
 
 .mt-number {
   font-size: 2.5rem;
   font-weight: 900;
-  color: var(--gold);
-  margin: 0.6rem 0;
-  letter-spacing: -0.02em;
-  text-shadow: var(--shadow-glow);
+  color: var(--gold-light);
+  margin: 0.4rem 0 0.2rem;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.01em;
 }
 
 .mt-footer {
-  font-size: 0.8rem;
+  font-size: 0.75rem;
   color: var(--muted);
 }
 
 
 /* ────────────────────────────────────────
-   7. RIGHT FORM ENTRY INTERFACE PANEL
+   6. RIGHT SIDE MAIN FORM PANEL CONTAINER
 ──────────────────────────────────────── */
 .form-panel {
   display: flex;
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  padding: 4rem 2rem;
+  padding: 3rem 2rem;
+  background-color: var(--bg);
   position: relative;
-}
-
-.form-card {
-  width: 100%;
-  max-width: 460px;
-  background-color: var(--hint-yellow);
-  border: 1px solid var(--border);
-  border-radius: 2rem;
-  padding: 2.5rem;
-  box-shadow: var(--shadow-card);
-  transition: var(--transition-smooth);
 }
 
 
 /* ────────────────────────────────────────
-   8. INTERACTIVE TAB LIST CONTROLS
+   7. FORM CARD WRAPPER FRAME
+──────────────────────────────────────── */
+.form-card {
+  width: 100%;
+  max-width: 460px;
+  background: rgba(10, 11, 20, 0.4);
+  border: 1px solid var(--border);
+  border-radius: 1.5rem;
+  padding: 2.5rem;
+  box-shadow: var(--shadow-card);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+
+
+/* ────────────────────────────────────────
+   8. TAB LIST CONTROLS
 ──────────────────────────────────────── */
 .tab-list {
   display: flex;
@@ -350,40 +360,44 @@ body {
 
 
 /* ────────────────────────────────────────
-   10. INPUT CONSTRUCTS & MOCK ELEMENT HOOKS
+   10. CONTROLS GRID — INPUT CONTAINER ELEMENTS
 ──────────────────────────────────────── */
 .input-container {
   display: flex;
   flex-direction: column;
   margin-bottom: 1.4rem;
-  position: relative;
 }
 
-.form-label {
-  font-size: 0.85rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  margin-bottom: 0.5rem;
-  color: var(--muted);
-}
-
-.label-row-flex {
+.label-row-split {
   display: flex;
   justify-content: space-between;
   align-items: center;
 }
 
-.forgot-link {
+.form-label {
   font-size: 0.85rem;
-  color: var(--gold);
-  text-decoration: none;
-}
-.forgot-link:hover {
-  text-decoration: underline;
+  font-weight: 700;
   color: var(--gold-light);
+  margin-bottom: 0.5rem;
+  letter-spacing: 0.02em;
 }
 
+.inline-form-link {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--gold);
+  text-decoration: none;
+  transition: var(--transition-smooth);
+}
+.inline-form-link:hover {
+  color: var(--pure-white);
+  text-shadow: var(--shadow-glow);
+}
+
+
+/* ────────────────────────────────────────
+   11. INPUT FIELD WRAPPERS & GLYPHS
+──────────────────────────────────────── */
 .input-field-wrapper {
   position: relative;
   display: flex;
@@ -392,44 +406,46 @@ body {
 
 .field-icon {
   position: absolute;
-  left: 1.2rem;
+  left: 1rem;
   color: var(--muted);
-  font-size: 1.05rem;
+  font-size: 1rem;
   pointer-events: none;
   transition: var(--transition-smooth);
 }
 
 .form-input {
   width: 100%;
-  padding: 1rem 1.2rem 1rem 3.2rem;
-  font-family: 'Roboto Condensed', sans-serif;
-  font-size: 1rem;
   background-color: var(--lead);
   border: 1px solid var(--border);
-  border-radius: 0.85rem;
+  border-radius: 0.75rem;
+  padding: 0.85rem 1rem 0.85rem 2.75rem;
+  font-family: 'Roboto Condensed', sans-serif;
+  font-size: 0.95rem;
   color: var(--pure-white);
   box-shadow: var(--shadow-input);
   transition: var(--transition-smooth);
 }
+
 .form-input::placeholder {
-  color: rgba(255, 255, 255, 0.2);
+  color: rgba(100, 116, 139, 0.6);
 }
 
-/* Form focus framework */
+/* Interactive focus indicators framework overrides */
 .form-input:focus {
   outline: none;
   border-color: var(--gold);
-  background-color: var(--lead);
-  box-shadow: var(--shadow-glow);
+  background-color: var(--hint-yellow);
+  box-shadow: 0 0 0 3px rgba(129, 140, 248, 0.15), var(--shadow-glow);
 }
-.form-input:focus + .field-icon {
+
+.form-input:focus ~ .field-icon {
   color: var(--gold);
 }
 
-/* Invalid State styling updates */
+/* Dynamic container state validation colors toggling */
 .input-container.invalid .form-input {
   border-color: var(--danger);
-  background-color: var(--danger-pale);
+  background-color: rgba(248, 113, 113, 0.03);
 }
 .input-container.invalid .field-icon {
   color: var(--danger);
@@ -437,32 +453,72 @@ body {
 
 
 /* ────────────────────────────────────────
-   11. DYNAMIC EYE BUTTONS
+   12. MASK EYE INTERACTIVE ACTION CONTROLS
 ──────────────────────────────────────── */
-.password-toggle-btn {
+.eye-toggle-btn {
   position: absolute;
-  right: 1.2rem;
+  right: 1rem;
   background: none;
   border: none;
   color: var(--muted);
   cursor: pointer;
-  font-size: 1.1rem;
   padding: 0.2rem;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  font-size: 0.95rem;
   transition: var(--transition-smooth);
 }
-.password-toggle-btn:hover {
-  color: var(--gold);
+.eye-toggle-btn:hover {
+  color: var(--eye-ball);
 }
 
 
 /* ────────────────────────────────────────
-   12. ACCESSIBLE ACCURATE CHECKBOX MATRIX
+   13. PREMIUM PASSWORD STRENGTH PLUGINS METER
 ──────────────────────────────────────── */
-.checkbox-row-container {
-  margin: 1.5rem 0;
+.strength-meter-container {
+  margin-top: 0.6rem;
+  background-color: var(--lead);
+  padding: 0.6rem 0.8rem;
+  border-radius: 0.5rem;
+  border: 1px solid rgba(99, 102, 241, 0.1);
+}
+
+.strength-bar-bg {
+  height: 4px;
+  background-color: rgba(255, 255, 255, 0.05);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.strength-fill {
+  height: 100%;
+  width: 0%;
+  background-color: var(--danger);
+  border-radius: 2px;
+  transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1), background-color 0.3s ease;
+}
+
+/* State management tokens mapping */
+.strength-fill.weak { width: 33.33%; background-color: var(--danger); }
+.strength-fill.medium { width: 66.66%; background-color: #fbbf24; }
+.strength-fill.strong { width: 100%; background-color: var(--success); }
+
+.strength-meta-text {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.75rem;
+  margin-top: 0.4rem;
+  color: var(--muted);
+}
+.strength-meta-text strong {
+  transition: color 0.3s ease;
+}
+
+
+/* ────────────────────────────────────────
+   14. CUSTOM GRID FORM CHECKBOX SPECIFICS
+──────────────────────────────────────── */
+.form-actions-row {
+  margin: 1rem 0 1.6rem;
 }
 
 .custom-checkbox-label {
@@ -479,7 +535,8 @@ body {
 .custom-checkbox-label input {
   position: absolute;
   opacity: 0;
-  width: 0; height: 0;
+  width: 0;
+  height: 0;
 }
 
 .checkbox-box-mock {
@@ -519,64 +576,29 @@ body {
   border-width: 0 2px 2px 0;
   transform: rotate(45deg);
 }
+
 .custom-checkbox-label input:checked ~ .checkbox-box-mock::after {
   display: block;
 }
 
-/* Focus alignment tracking */
-.custom-checkbox-label input:focus-visible ~ .checkbox-box-mock {
-  outline: 2px solid var(--gold);
-  outline-offset: 2px;
+.custom-checkbox-label span {
+  font-weight: 500;
+  font-size: 0.88rem;
 }
 
 
 /* ────────────────────────────────────────
-   13. STRENGTH METER SUITE GRAPHICS
-──────────────────────────────────────── */
-.strength-meter-container {
-  margin-top: 0.6rem;
-  display: flex;
-  flex-direction: column;
-  gap: 0.35rem;
-}
-
-.strength-bar-track {
-  height: 0.35rem;
-  background-color: var(--lead);
-  border-radius: 1rem;
-  overflow: hidden;
-  border: 1px solid var(--border);
-}
-
-.strength-fill {
-  height: 100%;
-  width: 0%;
-  background-color: transparent;
-  border-radius: 1rem;
-  transition: width 0.4s ease, background-color 0.4s ease;
-}
-
-.strength-label {
-  font-size: 0.8rem;
-  font-weight: 700;
-  color: var(--muted);
-  text-transform: uppercase;
-  letter-spacing: 0.03em;
-}
-
-
-/* ────────────────────────────────────────
-   14. ACTION SUBMIT CONTROLS
+   15. ACTION PRIMARY SUBMIT CORE BUTTONS
 ──────────────────────────────────────── */
 .submit-btn {
   width: 100%;
-  padding: 1.1rem;
-  background: linear-gradient(135deg, var(--gold-dark), var(--gold));
+  background: linear-gradient(135deg, var(--gold-dark), #6366f1);
   border: none;
-  border-radius: 0.85rem;
+  border-radius: 0.75rem;
+  padding: 0.95rem;
   font-family: 'Roboto Condensed', sans-serif;
   font-weight: 700;
-  font-size: 1.1rem;
+  font-size: 1.05rem;
   color: var(--pure-white);
   cursor: pointer;
   display: flex;
@@ -586,54 +608,91 @@ body {
   box-shadow: var(--shadow-glow);
   transition: var(--transition-smooth);
 }
+
 .submit-btn:hover {
-  filter: brightness(1.15);
   transform: translateY(-2px);
-  box-shadow: 0 8px 25px rgba(129, 140, 248, 0.4);
+  box-shadow: 0 8px 24px rgba(99, 102, 241, 0.4), var(--shadow-glow);
+  filter: brightness(1.1);
 }
+
 .submit-btn:active {
   transform: translateY(0);
 }
-.submit-btn:focus-visible {
-  outline: 2px solid var(--gold);
-  outline-offset: 2px;
+
+.submit-btn.special-gradient {
+  background: linear-gradient(135deg, #7c3aed, var(--gold-dark));
 }
 
 
 /* ────────────────────────────────────────
-   15. ALTERNATIVE OAUTH BAR INTEGRATIONS
+   16. ERROR VALIDATION LABELS FIELD
 ──────────────────────────────────────── */
-.oauth-divider-bar {
+.validation-message {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--danger);
+  margin-top: 0.35rem;
+  min-height: 1rem;
+}
+
+
+/* ────────────────────────────────────────
+   17. SYSTEM FOOTER LEGAL ANCHOR PROTOCOLS
+──────────────────────────────────────── */
+.form-footer-note {
+  margin-top: 2.5rem;
+  font-size: 0.8rem;
+  color: var(--muted);
+  text-align: center;
+}
+
+.form-footer-note a {
+  color: var(--muted);
+  text-decoration: none;
+  font-weight: 600;
+  transition: var(--transition-smooth);
+}
+
+.form-footer-note a:hover {
+  color: var(--gold-light);
+}
+
+
+/* ────────────────────────────────────────
+   18. OAUTH GRID RE-ALIGNMENTS & LINES
+──────────────────────────────────────── */
+.divider-rail {
   display: flex;
   align-items: center;
   text-align: center;
-  margin: 1.8rem 0;
-  color: rgba(255, 255, 255, 0.15);
+  margin: 1.75rem 0;
 }
-.oauth-divider-bar::before,
-.oauth-divider-bar::after {
+.divider-rail::before, .divider-rail::after {
   content: '';
   flex: 1;
-  border-bottom: 1px solid var(--border);
+  border-bottom: 1px solid rgba(99, 102, 241, 0.15);
 }
-.oauth-divider-bar span {
-  padding: 0 1rem;
-  font-size: 0.85rem;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
+.divider-rail::before { margin-right: .75rem; }
+.divider-rail::after { margin-left: .75rem; }
+
+.divider-text {
+  font-size: 0.78rem;
+  font-weight: 700;
   color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
 }
 
-.oauth-cluster-grid {
-  display: flex;
+.social-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
   gap: 1rem;
 }
 
 .social-btn {
-  flex: 1;
-  padding: 0.85rem;
   background-color: var(--lead);
   border: 1px solid var(--border);
+  padding: 0.75rem;
   border-radius: 0.75rem;
   font-family: 'Roboto Condensed', sans-serif;
   font-weight: 700;
@@ -657,129 +716,7 @@ body {
 
 
 /* ────────────────────────────────────────
-   16. ERROR VALIDATION LABELS FIELD
-──────────────────────────────────────── */
-.validation-message {
-  font-size: 0.8rem;
-  font-weight: 700;
-  color: var(--danger);
-  margin-top: 0.35rem;
-  min-height: 1rem;
-}
-
-
-/* ────────────────────────────────────────
-   17. SYSTEM FOOTER LEGAL ANCHOR PROTOCOLS
-──────────────────────────────────────── */
-.form-footer-note {
-  margin-top: 2.5rem;
-  font-size: 0.85rem;
-  color: var(--muted);
-  text-align: center;
-}
-.form-footer-note a {
-  color: var(--muted);
-  text-decoration: none;
-  transition: var(--transition-smooth);
-}
-.form-footer-note a:hover {
-  color: var(--gold);
-  text-decoration: underline;
-}
-
-
-/* ────────────────────────────────────────
-   18. SUCCESS SYSTEM OVERLAY WIDGETS
-──────────────────────────────────────── */
-.success-overlay {
-  position: fixed;
-  top: 0; left: 0; right: 0; bottom: 0;
-  background-color: rgba(10, 11, 20, 0.85);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  z-index: 10000;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  animation: structuralFadeIn 0.3s ease forwards;
-}
-
-@keyframes structuralFadeIn {
-  from { opacity: 0; } to { opacity: 1; }
-}
-
-.success-card {
-  background-color: var(--hint-yellow);
-  border: 1px solid var(--border);
-  border-radius: 2rem;
-  padding: 3rem;
-  width: 90%;
-  max-width: 400px;
-  text-align: center;
-  box-shadow: var(--shadow-card);
-  animation: structuralScaleUp 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
-}
-
-@keyframes structuralScaleUp {
-  from { transform: scale(0.8); opacity: 0; }
-  to { transform: scale(1); opacity: 1; }
-}
-
-.success-icon-ring {
-  width: 4.5rem;
-  height: 4.5rem;
-  background-color: var(--success-pale);
-  border: 2px solid var(--success);
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  margin: 0 auto 1.5rem;
-  box-shadow: 0 0 20px rgba(52, 211, 153, 0.2);
-}
-
-.success-check {
-  font-size: 1.8rem;
-  color: var(--success);
-  animation: checkGlyphPop 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) 0.2s both;
-}
-
-@keyframes checkGlyphPop {
-  from { transform: scale(0) rotate(-20deg); opacity: 0; }
-  to { transform: scale(1) rotate(0deg); opacity: 1; }
-}
-
-.success-title {
-  font-size: 1.6rem;
-  font-weight: 800;
-  margin-bottom: 0.5rem;
-  color: var(--pure-white);
-}
-
-.success-msg {
-  font-size: 0.95rem;
-  color: var(--muted);
-  margin-bottom: 2rem;
-}
-
-.success-progress-bar {
-  height: 0.4rem;
-  background-color: var(--lead);
-  border-radius: 1rem;
-  overflow: hidden;
-  border: 1px solid var(--border);
-}
-
-.success-progress-fill {
-  height: 100%;
-  width: 0%;
-  background: linear-gradient(to right, var(--success), #6ee7b7);
-  border-radius: 1rem;
-}
-
-
-/* ────────────────────────────────────────
-   19. STRUCTURAL NOTIFICATION TOAST SUITE
+   19. NOTIFICATION PLUGINS (TOAST / SYSTEM OVERLAYS)
 ──────────────────────────────────────── */
 .toast {
   position: fixed;
@@ -787,9 +724,9 @@ body {
   right: 2rem;
   background-color: var(--lead);
   border: 1px solid var(--border);
-  padding: 1rem 1.5rem;
-  border-radius: 0.85rem;
   box-shadow: var(--shadow-card), var(--shadow-glow);
+  padding: 1rem 1.4rem;
+  border-radius: 1rem;
   display: flex;
   align-items: center;
   gap: 0.75rem;
@@ -813,6 +750,107 @@ body {
   color: var(--pure-white);
 }
 
+/* Success Cyber Fullscreen Overlay plugin */
+.success-overlay {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background-color: rgba(10, 11, 20, 0.85);
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 10100;
+  animation: overlayFadeIn 0.3s ease forwards;
+}
+
+@keyframes overlayFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.success-card {
+  width: 100%;
+  max-width: 400px;
+  background: linear-gradient(145deg, #111322, #07080d);
+  border: 1px solid rgba(99, 102, 241, 0.3);
+  box-shadow: 0 25px 60px rgba(0,0,0,0.7), 0 0 30px rgba(99, 102, 241, 0.2);
+  border-radius: 1.5rem;
+  padding: 3rem 2rem;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  animation: cardPopScaleIn 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+@keyframes cardPopScaleIn {
+  from { transform: scale(0.85) translateY(20px); opacity: 0; }
+  to { transform: scale(1) translateY(0); opacity: 1; }
+}
+
+/* Glow effects tracking line */
+.success-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+}
+
+.success-icon-ring {
+  width: 4.5rem;
+  height: 4.5rem;
+  border-radius: 50%;
+  background-color: rgba(52, 211, 153, 0.1);
+  border: 1px solid rgba(52, 211, 153, 0.3);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 0 auto 1.5rem;
+  box-shadow: 0 0 20px rgba(52, 211, 153, 0.15);
+}
+
+.success-check {
+  font-size: 1.8rem;
+  color: var(--success);
+  animation: iconCheckMarkBounce 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.5) 0.2s both;
+}
+
+@keyframes iconCheckMarkBounce {
+  from { transform: scale(0); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+.success-title {
+  font-size: 1.6rem;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  color: var(--pure-white);
+  margin-bottom: 0.5rem;
+}
+
+.success-msg {
+  font-size: 0.95rem;
+  color: var(--muted);
+  margin-bottom: 2rem;
+}
+
+.success-progress-bar {
+  height: 3px;
+  width: 100%;
+  background-color: rgba(255, 255, 255, 0.05);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.success-progress-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--gold), var(--success));
+  box-shadow: 0 0 10px var(--gold);
+  border-radius: 10px;
+}
+
 
 /* ────────────────────────────────────────
    20. RESPONSIVE — Tablet Medium Breakpoint
@@ -833,26 +871,7 @@ body {
   .form-card { max-width: 480px; margin: 0 auto; }
 }
 
-
-/* ────────────────────────────────────────
-   21. RESPONSIVE — Mobile (max-width: 480px)
-──────────────────────────────────────── */
 @media (max-width: 480px) {
-  .form-panel { padding: 5rem 1rem 2rem; }
-
-  .form-card {
-    padding: 1.8rem 1.4rem;
-    border-radius: 1.5rem;
-  }
-
-  .form-title { font-size: 1.5rem; }
-
-  .social-btn {
-    font-size: 0;     /* Hide text on very small screens */
-    flex: none;
-    width: 52px; height: 52px;
-    border-radius: 50%;
-  }
-  .social-btn i { font-size: 1.2rem; margin: 0; }
-  .oauth-cluster-grid { justify-content: center; gap: 1.5rem; }
+  .form-card { padding: 1.5rem; border-radius: 1rem; }
+  .social-grid { grid-template-columns: 1fr; gap: 0.75rem; }
 }
