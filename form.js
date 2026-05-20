@@ -45,6 +45,8 @@ function showToast(message, iconClass = 'fa-circle-info') {
   const toastMsg = $('toastMsg');
   const toastIcon= $('toastIcon');
 
+  if (!toast || !toastMsg || !toastIcon) return;
+
   // Update content
   toastMsg.textContent = message;
   toastIcon.className  = `fa-solid ${iconClass}`;
@@ -81,28 +83,44 @@ function switchTab(targetTab) {
 
   if (targetTab === 'signin') {
     // Buttons updating
-    btnSignIn.classList.add('active');
-    btnSignIn.setAttribute('aria-selected', 'true');
-    btnSignUp.classList.remove('active');
-    btnSignUp.setAttribute('aria-selected', 'false');
+    if (btnSignIn) {
+      btnSignIn.classList.add('active');
+      btnSignIn.setAttribute('aria-selected', 'true');
+    }
+    if (btnSignUp) {
+      btnSignUp.classList.remove('active');
+      btnSignUp.setAttribute('aria-selected', 'false');
+    }
 
     // Paneling arrays toggling
-    panelSignIn.classList.add('active');
-    panelSignIn.hidden = false;
-    panelSignUp.classList.remove('active');
-    panelSignUp.hidden = true;
+    if (panelSignIn) {
+      panelSignIn.classList.add('active');
+      panelSignIn.hidden = false;
+    }
+    if (panelSignUp) {
+      panelSignUp.classList.remove('active');
+      panelSignUp.hidden = true;
+    }
   } else {
     // Buttons updating
-    btnSignUp.classList.add('active');
-    btnSignUp.setAttribute('aria-selected', 'true');
-    btnSignIn.classList.remove('active');
-    btnSignIn.setAttribute('aria-selected', 'false');
+    if (btnSignUp) {
+      btnSignUp.classList.add('active');
+      btnSignUp.setAttribute('aria-selected', 'true');
+    }
+    if (btnSignIn) {
+      btnSignIn.classList.remove('active');
+      btnSignIn.setAttribute('aria-selected', 'false');
+    }
 
     // Paneling arrays toggling
-    panelSignUp.classList.add('active');
-    panelSignUp.hidden = false;
-    panelSignIn.classList.remove('active');
-    panelSignIn.hidden = true;
+    if (panelSignUp) {
+      panelSignUp.classList.add('active');
+      panelSignUp.hidden = false;
+    }
+    if (panelSignIn) {
+      panelSignIn.classList.remove('active');
+      panelSignIn.hidden = true;
+    }
   }
 
   // Clear errors silently on toggle execution frames
@@ -123,7 +141,8 @@ function resetFieldError(inputId, errId) {
   const field = $(inputId);
   const errMsg = $(errId);
   if (field) {
-    field.closest('.input-container').classList.remove('invalid');
+    const container = field.closest('.input-container');
+    if (container) container.classList.remove('invalid');
   }
   if (errMsg) {
     errMsg.textContent = '';
@@ -138,7 +157,8 @@ function clearAllValidationErrors() {
   fields.forEach(f => {
     const node = $(f);
     if (node) {
-      node.closest('.input-container').classList.remove('invalid');
+      const container = node.closest('.input-container');
+      if (container) container.classList.remove('invalid');
     }
   });
 
@@ -170,7 +190,7 @@ function validateEmailSchema(email) {
 ──────────────────────────────────────── */
 
 /**
- * Handles validation and mock parsing operations for the SignIn process.
+ * Handles validation and account matching against localStorage data rows.
  * @param {Event} event
  */
 function handleSignInSubmit(event) {
@@ -178,73 +198,88 @@ function handleSignInSubmit(event) {
   clearAllValidationErrors();
 
   const email = $('siEmail').value.trim();
-  const pass  = $('siPassword').value;
+  const password = $('siPassword').value;
+
   let hasErrors = false;
 
-  // Validation routines
   if (!email) {
-    setFieldInvalidState('siEmail', 'siEmailErr', 'Email field parameters are mandatory.');
+    setFieldInvalidState('siEmail', 'siEmailErr', 'Email field reference required.');
     hasErrors = true;
   } else if (!validateEmailSchema(email)) {
-    setFieldInvalidState('siEmail', 'siEmailErr', 'Email syntax schema verification rejected.');
+    setFieldInvalidState('siEmail', 'siEmailErr', 'Malformed email signature layout.');
     hasErrors = true;
   }
 
-  if (!pass) {
-    setFieldInvalidState('siPassword', 'siPasswordErr', 'Security password token key empty.');
-    hasErrors = true;
-  } else if (pass.length < 6) {
-    setFieldInvalidState('siPassword', 'siPasswordErr', 'Credentials fail compliance length criteria.');
+  if (!password) {
+    setFieldInvalidState('siPassword', 'siPasswordErr', 'Cryptographic access keyphrase required.');
     hasErrors = true;
   }
 
-  if (hasErrors) {
-    showToast('Authentication failure. Review flag warnings.', 'fa-triangle-exclamation');
+  if (hasErrors) return;
+
+  // Retrieve existing users database cache matrix
+  const users = JSON.parse(localStorage.getItem('nutricalc_users') || '[]');
+  const matchUser = users.find(u => u.email.toLowerCase() === email.toLowerCase());
+
+  if (!matchUser || matchUser.password !== password) {
+    showToast('Invalid credential schema provided to ledger verification nodes.', 'fa-shield-halved');
+    setFieldInvalidState('siEmail', 'siEmailErr', 'Invalid credentials profile signature.');
+    setFieldInvalidState('siPassword', 'siPasswordErr', 'Invalid credentials profile signature.');
     return;
   }
 
-  // Success execution routine sequences instantiating
-  triggerSuccessAnimationSequence('Signed In!', 'Synchronizing metabolic profile loops…');
+  // Establish live session context configurations
+  const sessionUser = {
+    username: matchUser.username,
+    email: matchUser.email,
+    createdAt: matchUser.createdAt
+  };
+
+  localStorage.setItem('nutricalc_currentUser', JSON.stringify(sessionUser));
+
+  triggerSuccessAnimationSequence('Welcome Back', 'Redirecting to your dashboard…', () => {
+    window.location.href = 'index.html';
+  });
 }
 
 
 /* ────────────────────────────────────────
-   7. SIGN UP SUBMISSION ARRAYS
+   7. SIGN UP SUBMISSION PIPELINE
 ──────────────────────────────────────── */
 
 /**
- * Processes account generation tracking entries securely.
+ * Handles profile ledger structural initialization and serialization constraints.
  * @param {Event} event
  */
 function handleSignUpSubmit(event) {
   event.preventDefault();
   clearAllValidationErrors();
 
-  const name  = $('suName').value.trim();
+  const username = $('suName').value.trim();
   const email = $('suEmail').value.trim();
-  const pass  = $('suPassword').value;
+  const password = $('suPassword').value;
   const terms = $('suTerms').checked;
+
   let hasErrors = false;
 
-  // Evaluation processing logic
-  if (name && name.length < 2) {
-    setFieldInvalidState('suName', 'suNameErr', 'Nomenclature identity too short.');
+  if (!username) {
+    setFieldInvalidState('suName', 'suNameErr', 'User identity parameter required.');
     hasErrors = true;
   }
 
   if (!email) {
-    setFieldInvalidState('suEmail', 'suEmailErr', 'Registration vector email field is blank.');
+    setFieldInvalidState('suEmail', 'suEmailErr', 'Target communication node address requested.');
     hasErrors = true;
   } else if (!validateEmailSchema(email)) {
-    setFieldInvalidState('suEmail', 'suEmailErr', 'E-mail input structure parsing fault.');
+    setFieldInvalidState('suEmail', 'suEmailErr', 'Email does not conform to address schemas.');
     hasErrors = true;
   }
 
-  if (!pass) {
-    setFieldInvalidState('suPassword', 'suPasswordErr', 'Access password key entry is essential.');
+  if (!password) {
+    setFieldInvalidState('suPassword', 'suPasswordErr', 'Secure pass phrase required.');
     hasErrors = true;
-  } else if (pass.length < 8) {
-    setFieldInvalidState('suPassword', 'suPasswordErr', 'Complexity guidelines require minimum 8 characters.');
+  } else if (password.length < 6) {
+    setFieldInvalidState('suPassword', 'suPasswordErr', 'Length underflow: 6 character minimum limit.');
     hasErrors = true;
   }
 
@@ -258,8 +293,30 @@ function handleSignUpSubmit(event) {
     return;
   }
 
-  // If validated, trigger onboarding sequences
-  triggerSuccessAnimationSequence('Account Created!', 'Instantiating local sandbox ledger nodes…');
+  // Prevent duplicate email registrations
+  const users = JSON.parse(localStorage.getItem('nutricalc_users') || '[]');
+  const emailExists = users.some(u => u.email.toLowerCase() === email.toLowerCase());
+
+  if (emailExists) {
+    setFieldInvalidState('suEmail', 'suEmailErr', 'Profile vector signature already linked to ledger.');
+    showToast('An account with this email address reference already exists.', 'fa-triangle-exclamation');
+    return;
+  }
+
+  // Create registration object mapping payload
+  const newUserRecord = {
+    username: username,
+    email: email,
+    password: password,
+    createdAt: new Date().toISOString()
+  };
+
+  users.push(newUserRecord);
+  localStorage.setItem('nutricalc_users', JSON.stringify(users));
+
+  triggerSuccessAnimationSequence('Account Created Successfully', 'Profile linked successfully. Switching to sign in…', () => {
+    resetSignUpContainer();
+  });
 }
 
 
@@ -272,9 +329,10 @@ function handleSignUpSubmit(event) {
  */
 function setFieldInvalidState(inputId, errId, message) {
   const inputEl = $(inputId);
-  const errEl   = $(errId);
+  const errEl = $(errId);
   if (inputEl) {
-    inputEl.closest('.input-container').classList.add('invalid');
+    const container = inputEl.closest('.input-container');
+    if (container) container.classList.add('invalid');
   }
   if (errEl) {
     errEl.textContent = message;
@@ -297,98 +355,95 @@ function togglePasswordVisibility(fieldId, btn) {
 
   if (field.type === 'password') {
     field.type = 'text';
-    btn.innerHTML = '<i class="fa-solid fa-eye-slash"></i>';
-    btn.setAttribute('aria-label', 'Mask text credentials input values');
+    btn.innerHTML = '<i class="fa-solid fa-eye-slash" aria-hidden="true"></i>';
   } else {
     field.type = 'password';
-    btn.innerHTML = '<i class="fa-solid fa-eye"></i>';
-    btn.setAttribute('aria-label', 'Reveal clear text credentials input values');
+    btn.innerHTML = '<i class="fa-solid fa-eye" aria-hidden="true"></i>';
   }
 }
 
 
 /* ────────────────────────────────────────
-   10. LIVE STRENGTH METER CALCULATION
+   10. REALTIME PASSWORD COMPLEXITY GAUGES
 ──────────────────────────────────────── */
 
 /**
- * Calculates security bitwise entropy scoring blocks in real-time.
- * @param {string} pass
+ * Measures structural strength properties to map interactive tracker meters.
+ * @param {string} val
  */
-function checkPasswordStrengthLive(pass) {
+function evaluatePasswordStrengthStrengthMetric(val) {
   const fill  = $('strengthFill');
   const label = $('strengthLabel');
+
   if (!fill || !label) return;
 
-  if (!pass) {
-    fill.style.width  = '0%';
+  if (!val) {
+    fill.className = 'strength-fill';
+    fill.style.width = '0%';
     label.textContent = 'Enter a password';
     label.style.color = '';
     return;
   }
 
-  let ratingScore = 0;
-  if (pass.length >= 8)  ratingScore++;
-  if (pass.length >= 12) ratingScore++;
-  if (/[A-Z]/.test(pass)) ratingScore++;
-  if (/[0-9]/.test(pass)) ratingScore++;
-  if (/[^A-Za-z0-9]/.test(pass)) ratingScore++;
+  let score = 0;
+  if (val.length >= 6) score++;
+  if (/[A-Z]/.test(val) && /[a-z]/.test(val)) score++;
+  if (/[0-9]/.test(val) || /[^A-Za-z0-9]/.test(val)) score++;
 
-  // Convert metrics directly to styling modifications
-  switch (ratingScore) {
-    case 0:
-    case 1:
-      fill.style.width = '20%';
-      fill.style.backgroundColor = 'var(--danger)';
-      label.textContent = 'Weak Security Matrix';
-      label.style.color = 'var(--danger)';
-      break;
-    case 2:
-    case 3:
-      fill.style.width = '55%';
-      fill.style.backgroundColor = '#f59e0b'; // Amber warning token
-      label.textContent = 'Medium Integrity';
-      label.style.color = '#f59e0b';
-      break;
-    case 4:
-    case 5:
-    default:
-      fill.style.width = '100%';
-      fill.style.backgroundColor = 'var(--success)';
-      label.textContent = 'High Complexity Vector verified';
-      label.style.color = 'var(--success)';
-      break;
+  if (score <= 1) {
+    fill.className = 'strength-fill weak';
+    label.textContent = 'Weak';
+    label.style.color = 'var(--danger)';
+  } else if (score === 2) {
+    fill.className = 'strength-fill medium';
+    label.textContent = 'Medium Complexity';
+    label.style.color = '#fbbf24';
+  } else {
+    fill.className = 'strength-fill strong';
+    label.textContent = 'Cryptographic Stronghold';
+    label.style.color = 'var(--success)';
   }
 }
 
 
 /* ────────────────────────────────────────
-   11. STRUCTURAL REDIRECT SEQUENCES OVERLAYS
+   11. SUCCESS POPUP OVERLAY ANIMATIONS
 ──────────────────────────────────────── */
 
 /**
- * Simulates progressive channel syncing loading actions prior to index redirect.
+ * Animates the custom cyber verification modal profile layer smoothly.
+ * @param {string} headingTitle
+ * @param {string} bodyNarrativeText
+ * @param {Function} completionCallback
  */
-function triggerSuccessAnimationSequence(title, subtitle) {
+function triggerSuccessAnimationSequence(headingTitle, bodyNarrativeText, completionCallback) {
   const overlay = $('successOverlay');
+  const title   = $('successTitle');
+  const msg     = $('successMsg');
   const fill    = $('successProgressFill');
-  
-  $('successTitle').textContent = title;
-  $('successMsg').textContent   = subtitle;
+
+  if (!overlay) {
+    if (completionCallback) completionCallback();
+    return;
+  }
+
+  if (title) title.textContent = headingTitle;
+  if (msg) msg.textContent = bodyNarrativeText;
+  if (fill) fill.style.width = '0%';
 
   overlay.hidden = false;
-  let progressStepWidth = 0;
 
+  let progressStepWidth = 0;
   const intervalTimer = setInterval(() => {
     progressStepWidth += 4;
     if (fill) fill.style.width = `${progressStepWidth}%`;
 
     if (progressStepWidth >= 100) {
       clearInterval(intervalTimer);
-      // Escape tracking context towards main home node matrix framework anchor
-      window.location.href = 'index.html';
+      overlay.hidden = true;
+      if (completionCallback) completionCallback();
     }
-  }, 80);
+  }, 40);
 }
 
 
@@ -401,85 +456,49 @@ function triggerSuccessAnimationSequence(title, subtitle) {
  * @param {string} frameworkName
  */
 function handleOauthPipeline(frameworkName) {
-  showToast(`Contacting secure token matrix channel for ${frameworkName} sync…`, 'fa-key');
-  setTimeout(() => {
-    triggerSuccessAnimationSequence(`${frameworkName} Verified`, 'Fetching structural configuration metrics from safe profile clusters…');
-  }, 1500);
+  triggerSuccessAnimationSequence('Authentication Successful', `Profile parameters loaded from active ${frameworkName} session arrays.`, () => {
+    const authUser = {
+      username: `OAuth_${frameworkName}_User`,
+      email: `${frameworkName.toLowerCase()}@oauth.sandbox.local`,
+      createdAt: new Date().toISOString()
+    };
+    localStorage.setItem('nutricalc_currentUser', JSON.stringify(authUser));
+    window.location.href = 'index.html';
+  });
 }
 
 
 /* ────────────────────────────────────────
-   13. ALTERNATIVE RECOVERY TRIGGERS
+   13. BRAND INTERFACE LIVE MOCK DATA EMULATOR
 ──────────────────────────────────────── */
 
 /**
- * Emulates credentials retrieval steps.
+ * Generates organic looking background data updates.
  */
-function triggerPasswordReset() {
-  const emailInput = $('siEmail').value.trim();
-  if (!emailInput) {
-    showToast('Input your current email identification node parameters first.', 'fa-circle-info');
-    setFieldInvalidState('siEmail', 'siEmailErr', 'Recovery procedures require an explicit identification address targeting input.');
-    return;
-  }
-  
-  resetFieldError('siEmail', 'siEmailErr');
-  showToast(`Recovery keys dispatched towards tracking node: ${emailInput}`, 'fa-paper-plane');
-}
+function startLiveTelemetrySimulationLoop() {
+  const node = $('liveCounter');
+  if (!node) return;
 
-
-/* ────────────────────────────────────────
-   14. LIVE COUNTER INTERVAL MECHANICS
-──────────────────────────────────────── */
-
-/**
- * Simulates real-time system loading state trends to reinforce premium live UI perception.
- */
-function initLiveCounterTicker() {
-  const counterNode = $('liveCounter');
-  if (!counterNode) return;
-
-  let trackingVal = 142840;
   setInterval(() => {
-    const deltaIncrement = Math.floor(Math.random() * 6) + 1;
-    trackingVal += deltaIncrement;
-    counterNode.textContent = trackingVal.toLocaleString();
-  }, 4000);
+    try {
+      let baselineCurrentIntValue = parseInt(node.textContent.replace(/,/g, ''), 10);
+      baselineCurrentIntValue += Math.floor(Math.random() * 4) + 1;
+      node.textContent = baselineCurrentIntValue.toLocaleString();
+    } catch(err) {}
+  }, 3500);
 }
 
 
 /* ────────────────────────────────────────
-   15. CLEAN INPUT STATIONS LISTENERS
+   14. SYSTEM ARCHITECTURE CLEANERS
 ──────────────────────────────────────── */
 
 /**
- * Registers immediate reset operations to strip error messages interactively.
- */
-function initInputFormListeners() {
-  const siEmail = $('siEmail');
-  if (siEmail) siEmail.addEventListener('input', () => resetFieldError('siEmail', 'siEmailErr'));
-
-  const siPass = $('siPassword');
-  if (siPass) siPass.addEventListener('input', () => resetFieldError('siPassword', 'siPasswordErr'));
-
-  const suName = $('suName');
-  if (suName) suName.addEventListener('input', () => resetFieldError('suName', 'suNameErr'));
-
-  const suEmail = $('suEmail');
-  if (suEmail) suEmail.addEventListener('input', () => resetFieldError('suEmail', 'suEmailErr'));
-
-  const suPass = $('suPassword');
-  if (suPass) suPass.addEventListener('input', () => resetFieldError('suPassword', 'suPasswordErr'));
-
-  const suTerms = $('suTerms');
-  if (suTerms) suTerms.addEventListener('change', () => resetFieldError('suTerms', 'suTermsErr'));
-}
-
-/**
- * Flushes sign-up records state to base initialization configuration models.
+ * Restores initial structure allocations for registration configuration models.
  */
 function resetSignUpContainer() {
-  $('formSignUp').reset();
+  const signUpForm = $('formSignUp');
+  if (signUpForm) signUpForm.reset();
 
   // Reset password strength meter
   const fill  = $('strengthFill');
@@ -497,24 +516,31 @@ function resetSignUpContainer() {
 
 
 /* ────────────────────────────────────────
-   16. KEYBOARD ACCESSIBILITY
+   15. KEYBOARD ACCESSIBILITY
 ──────────────────────────────────────── */
 
 /**
- * Allow Tab + Enter/Space to switch tabs,\n * matching native tablist behaviour.\n */
+ * Allow Tab + Enter/Space to switch tabs,
+ * matching native tablist behaviour.
+ */
 function initTabKeyboard() {
-  [$('tabSignIn'), $('tabSignUp')].forEach(btn => {
+  const tSignIn = $('tabSignIn');
+  const tSignUp = $('tabSignUp');
+  
+  [tSignIn, tSignUp].forEach(btn => {
     if (!btn) return;
     btn.addEventListener('keydown', (e) => {
       if (e.key === 'ArrowRight') {
         e.preventDefault();
         switchTab('signup');
-        $('tabSignUp').focus();
+        const sUp = $('tabSignUp');
+        if (sUp) sUp.focus();
       }
       if (e.key === 'ArrowLeft') {
         e.preventDefault();
         switchTab('signin');
-        $('tabSignIn').focus();
+        const sIn = $('tabSignIn');
+        if (sIn) sIn.focus();
       }
     });
   });
@@ -522,15 +548,23 @@ function initTabKeyboard() {
 
 
 /* ────────────────────────────────────────
-   17. INIT — runs when page is ready
+   16. INIT — runs when page is ready
 ──────────────────────────────────────── */
 
 /**
- * Entry point. Called when DOM is fully loaded.
- * Wires up all live validation and keyboard navigation.
+ * Entry point bootstrap compilation run.
  */
 document.addEventListener('DOMContentLoaded', () => {
-  initLiveCounterTicker();
-  initInputFormListeners();
+  // Wire accessibility frameworks
   initTabKeyboard();
+
+  // Begin background telemetry pulses
+  startLiveTelemetrySimulationLoop();
+
+  // Attach dynamic real-time correction handlers
+  const siE = $('siEmail'); if (siE) siE.addEventListener('input', () => resetFieldError('siEmail', 'siEmailErr'));
+  const siP = $('siPassword'); if (siP) siP.addEventListener('input', () => resetFieldError('siPassword', 'siPasswordErr'));
+  const suN = $('suName'); if (suN) suN.addEventListener('input', () => resetFieldError('suName', 'suNameErr'));
+  const suE = $('suEmail'); if (suE) suE.addEventListener('input', () => resetFieldError('suEmail', 'suEmailErr'));
+  const suP = $('suPassword'); if (suP) suP.addEventListener('input', () => resetFieldError('suPassword', 'suPasswordErr'));
 });
